@@ -1,0 +1,15 @@
+{
+  "name": "BLUE SKY SCHEDULE",
+  "short_name": "BLUE SKY",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#99B7E7",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

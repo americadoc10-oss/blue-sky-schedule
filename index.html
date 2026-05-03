@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1d4ed8">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BLUE SKY PROGRAM</title>
+<style>
+  :root{
+    --bg1:#8fb0e9;
+    --bg2:#a9c2ef;
+    --panel:#c3d4f4;
+    --panel-2:#b7caf0;
+    --panel-3:#2e5cb8;
+    --panel-4:#234998;
+    --text:#14366f;
+    --text-soft:#31538c;
+    --white:#fff;
+    --line:rgba(255,255,255,.45);
+    --shadow:0 16px 34px rgba(21,46,97,.16);
+    --yellow:#f7d84d;
+    --blue:#2f6fff;
+    --green:#28b36a;
+    --purple:#7d56ff;
+    --red:#e0516a;
+    --teal:#00a6c8;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Segoe UI, Inter, Arial, sans-serif;
+    background:linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    overflow:hidden;
+  }
+  .app{display:grid;grid-template-columns:320px 1fr;height:100vh}
+  aside{
+    background:linear-gradient(180deg,#2957b0,#244fa2);
+    color:#fff;
+    padding:18px;
+    overflow:auto;
+    box-shadow:inset -1px 0 0 rgba(255,255,255,.18);
+  }
+  .side-brand-wrap{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
+  .side-logo{width:58px;height:58px;border-radius:18px;background:#fff;padding:5px;object-fit:cover;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  .brand{font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1.05;margin:0}
+  .subbrand{font-size:16px;opacity:.95;margin:4px 0 0}
+  .program-subtitle{display:inline-block;margin-top:10px;font-size:18px;font-weight:900;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px}
+  .menu{display:flex;flex-direction:column;gap:14px}
+  .menu button{
+    width:100%;border:1px solid rgba(255,255,255,.24);border-radius:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.09));
+    color:#fff;padding:22px 18px;font-size:18px;font-weight:800;cursor:pointer;text-align:left;
+    display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)
+  }
+  .menu button.active{background:linear-gradient(180deg,#19408b,#1a3978);outline:2px solid rgba(255,255,255,.25)}
+  .menu .ico{font-size:22px;width:34px;text-align:center}
+  .hint{margin-top:18px;background:rgba(0,0,0,.09);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:16px;line-height:1.45}
+
+  main{overflow:auto;padding:18px 18px 40px}
+  .hero{background:linear-gradient(90deg,rgba(14,37,88,.92),rgba(42,87,168,.84));color:#fff;border-radius:30px;padding:20px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero-inner{display:flex;align-items:center;justify-content:space-between;gap:22px}
+  .hero-title{min-width:0}
+  .hero h1{margin:0;font-size:34px;line-height:1.05;font-weight:900;letter-spacing:.2px;color:#fff}
+  .hero p{margin:10px 0 0;font-size:13px;color:#e7f0ff}
+  .hero-logo{width:148px;height:148px;border-radius:50%;object-fit:cover;background:#fff;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.26), 0 0 0 6px rgba(255,255,255,.30);border:4px solid rgba(255,255,255,.92);flex:0 0 auto}
+  .top-actions{display:grid;grid-template-columns:190px 300px 190px 190px;gap:12px;margin-top:16px}
+  .btn{
+    border:none;border-radius:22px;padding:18px 18px;background:linear-gradient(180deg,#4f90ff,#2f6fff);
+    color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:var(--shadow)
+  }
+  .btn.secondary{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff}
+  .pill{display:flex;align-items:center;justify-content:center;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:15px;font-weight:900;padding:16px}
+  .saved-msg{margin-top:12px;font-size:14px;font-weight:800;color:#fffbcc;display:none}
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:18px 0}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.1));
+    border:1px solid rgba(255,255,255,.34);border-radius:24px;padding:14px 18px;box-shadow:var(--shadow)
+  }
+  .card .label{font-size:12px;font-weight:800;color:#0b3678}
+  .card .value{font-size:23px;font-weight:900;margin-top:10px;color:#0b3678;line-height:1.08;letter-spacing:-.3px}
+  .section{margin-top:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.34);border-radius:30px;overflow:hidden;box-shadow:var(--shadow)}
+  .section-header{padding:20px 24px;border-bottom:1px solid rgba(255,255,255,.2)}
+  .section-header h2{margin:0;font-size:28px;color:#0b3678}
+  .section-header p{margin:8px 0 0;color:#163d78;font-size:13px}
+  .section-body{padding:20px 24px}
+  .row{display:grid;gap:16px}
+  .row.filters{grid-template-columns:1.1fr .9fr .9fr .8fr}
+  .field label{display:block;font-size:14px;font-weight:900;color:var(--text);margin-bottom:8px}
+  .control, select, input, textarea{
+    width:100%;border:none;outline:none;border-radius:22px;padding:18px 20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.22));
+    border:1px solid rgba(255,255,255,.45);font-size:17px;font-weight:800;color:var(--text)
+  }
+  select option{color:#12356f}
+  input.time-edit{cursor:text; caret-color:#0b3678; user-select:text;}
+  input.time-edit:focus{background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.30));box-shadow:0 0 0 3px rgba(47,111,255,.18) inset;}
+  textarea{min-height:120px;resize:vertical;font-weight:600}
+  .chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .chip{padding:16px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);font-size:16px;font-weight:900;color:var(--text);cursor:pointer}
+  .chip.active{background:linear-gradient(180deg,#4f90ff,#2f6fff);color:#fff;box-shadow:var(--shadow)}
+  .grid-wrap{overflow:auto;border-radius:22px;border:1px solid rgba(255,255,255,.35);margin-top:16px}
+  table{width:100%;border-collapse:collapse;background:rgba(16,41,87,.08)}
+  th,td{padding:10px 12px;border:1px solid rgba(20,54,111,.18);font-size:12px;color:var(--text);text-align:left;vertical-align:top}
+  th{background:#2f5aa5;color:#fff;position:sticky;top:0;z-index:2;font-size:13px}
+  td strong{display:block;font-size:13px;color:var(--text)}
+  tr.selected-row td:first-child{outline:2px solid #2f6fff;outline-offset:-2px;background:rgba(47,111,255,.08)}
+  .day-head.selected{outline:3px solid #6eafff;outline-offset:-3px;background:#224888!important}
+  .folga{background:rgba(247,216,77,.4)!important}
+  .split-line{padding:5px 0;border-bottom:1px dashed rgba(20,54,111,.18);font-size:12px;cursor:pointer;border-radius:8px}
+  .split-line:hover{background:rgba(47,111,255,.09)}
+  .split-line:last-child{border-bottom:none}
+  .split-badge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:9px;background:rgba(47,111,255,.16);font-size:11px;font-weight:900}
+  .mini{font-size:11px;color:var(--text-soft);font-weight:700}
+  .summary-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+  .summary-box{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:24px;padding:16px}
+  .summary-box h4{margin:0 0 10px;font-size:14px;color:var(--text)}
+  .summary-box .num{font-size:32px;font-weight:900;color:var(--text)}
+  .edit-grid{display:grid;grid-template-columns:1fr 1fr 1fr 240px;gap:18px}
+  .time-shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .time-shortcuts button,.small-btn{padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.2);color:var(--text);font-size:15px;font-weight:900;cursor:pointer}
+  .time-picker{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .time-picker select{min-width:0;padding:16px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.48);background:rgba(255,255,255,.28);color:var(--text);font-size:18px;font-weight:1000;outline:none}
+  .time-picker .time-label{grid-column:1/-1;font-size:12px;font-weight:900;opacity:.78;margin-top:-2px}
+  .time-hidden{display:none!important}
+  .edit-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;position:sticky;bottom:0;background:linear-gradient(180deg,rgba(194,213,244,.35),rgba(194,213,244,.95));padding:12px 0 4px}
+  .store-hours-grid{display:grid;grid-template-columns:1.15fr .7fr 1fr 1fr auto;gap:14px;align-items:end}
+  .store-hours-grid .time-picker select{padding:13px 10px;font-size:15px;border-radius:14px}
+  .store-hours-grid .control{padding:14px 16px;font-size:15px;border-radius:16px}
+  .store-hours-grid .btn{padding:15px 18px;border-radius:18px;white-space:nowrap}
+  .store-status-box{margin-top:14px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.45);font-weight:900;color:#0b3678}
+  .store-mini-help{font-size:13px;line-height:1.55;color:#153f7c;margin-top:10px}
+  .btn-dark{background:linear-gradient(180deg,#2755af,#1d4591)}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .chart-card{background:#ffffff;border:2px solid #2f6fff;border-radius:26px;padding:18px;box-shadow:0 0 18px rgba(47,111,255,.32)}
+  .chart-card h3{margin:0 0 10px;font-size:16px;color:var(--text)}
+  .chart-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:stretch}
+  .chart-layout svg{min-width:0}
+  .chart-side{background:#f7fbff;border:1px solid #89b8ff;border-radius:18px;padding:12px;box-shadow:inset 0 0 12px rgba(47,111,255,.08)}
+  .chart-side-title{font-size:13px;font-weight:900;color:#0b3678;margin-bottom:10px}
+  .chart-side-item{display:grid;grid-template-columns:14px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #dceaff;color:#0b3678;font-size:12px}
+  .chart-side-item:last-child{border-bottom:none}
+  .chart-side-dot{width:12px;height:12px;border-radius:50%;margin-top:3px}
+  .chart-side-name{font-weight:900;margin-bottom:4px}
+  .chart-side-values{line-height:1.45;color:#14366f;font-weight:700}
+  .summary-tools{display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+  .check-clean{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.55);border:1px solid rgba(20,73,150,.28);border-radius:18px;padding:10px 14px;color:#07346f;font-weight:900;cursor:pointer;user-select:none}
+  .check-clean input{width:18px;height:18px;accent-color:#2f6fff;cursor:pointer}
+  .chart-side.hidden{display:none}
+  .chart-layout.no-summary{grid-template-columns:1fr}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  .legend span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--text)}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .report-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .employee-list{display:grid;grid-template-columns:1fr;gap:12px}
+  .employee-item{padding:18px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);font-size:18px;font-weight:900;color:var(--text);cursor:pointer}
+  .employee-item.active{outline:2px solid #2f6fff;background:rgba(47,111,255,.12)}
+  .hidden{display:none!important}
+  .note{font-size:13px;color:var(--text-soft);font-weight:700}
+
+  .interval-badge{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:10px;background:#d9fbe6;color:#0b6b35;font-size:11px;font-weight:900;border:1px solid #8be0aa}
+  .interval-row{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:10px;background:#d9fbe6;color:#0b6b35;font-weight:900;font-size:10px;border:1px solid #8be0aa}
+  .alert-card{border-left:6px solid #f0c83a;background:rgba(255,248,207,.55);border-radius:18px;padding:12px 14px;font-weight:900;color:#113b78;margin:10px 0}
+  .alert-card.danger{border-left-color:#e0516a;background:rgba(255,226,232,.62)}
+  .admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .status-line{font-size:13px;font-weight:900;color:#0b3678;margin-top:10px;line-height:1.45}
+  .version-badge{display:inline-block;border-radius:12px;background:#d9fbe6;color:#0b6b35;border:1px solid #8be0aa;padding:6px 10px;font-weight:900;font-size:12px}
+  @media (max-width: 1280px){.admin-grid{grid-template-columns:1fr}}
+  .store-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .store-tab{padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-weight:900;color:var(--text);cursor:pointer}
+  .store-tab.active{background:#1d4591;color:#fff}
+  @media (max-width: 1280px){
+    .app{grid-template-columns:280px 1fr}
+    .hero h1{font-size:28px}
+    .hero-logo{width:108px;height:108px}
+    .cards,.summary-strip,.charts,.row.filters,.edit-grid,.top-actions{grid-template-columns:1fr 1fr}
+    .chart-layout{grid-template-columns:1fr}
+  }
+
+  .license-overlay{position:fixed;inset:0;background:linear-gradient(180deg,rgba(16,43,93,.96),rgba(32,82,168,.94));z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;color:#fff}
+  .license-card{width:min(760px,96vw);background:linear-gradient(180deg,#d6e4ff,#abc5f2);border:1px solid rgba(255,255,255,.68);border-radius:30px;box-shadow:0 22px 60px rgba(0,0,0,.28);padding:28px;color:#0b3678}
+  .license-card h1{margin:0 0 8px;font-size:31px;color:#0b3678}
+  .license-card p{font-size:15px;line-height:1.45;color:#183d78}
+  .license-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .license-info{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.65);border-radius:20px;padding:14px;font-weight:900}
+  .license-code{font-family:Consolas,monospace;font-size:20px;letter-spacing:1px;background:#103b83;color:#fff;border-radius:16px;padding:14px;margin:10px 0;user-select:all}
+  .license-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .license-actions button{border:none;border-radius:18px;padding:14px 18px;font-weight:900;cursor:pointer;background:#2f6fff;color:#fff}
+  .license-actions button.secondary{background:rgba(255,255,255,.38);color:#0b3678;border:1px solid rgba(255,255,255,.65)}
+  .license-input{margin-top:8px;background:#fff!important;color:#0b3678!important}
+  .company-badge{display:inline-flex;margin-top:10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);font-size:13px;font-weight:900;color:#fff}
+
+</style>
+</head>
+<body>
+<datalist id="timeOptions"></datalist>
+
+<div class="license-overlay" id="licenseOverlay">
+  <div class="license-card">
+    <h1>🔐 BLUE SKY SCHEDULE PRO</h1>
+    <p id="licenseMessage">Verificando licença...</p>
+    <div class="license-grid">
+      <div class="license-info">Empresa<br><span id="licenseCompany">Cliente Teste</span></div>
+      <div class="license-info">Status<br><span id="licenseMode">Teste</span></div>
+      <div class="license-info">Dias restantes<br><span id="licenseDays">--</span></div>
+      <div class="license-info">Renovação<br><span id="licenseUnlockNumber">--</span></div>
+    </div>
+    <div>Código deste computador:</div>
+    <div class="license-code" id="licenseDeviceCode">----</div>
+    <label><strong>Nome da empresa / cliente</strong></label>
+    <input class="license-input" id="licenseCompanyInput" placeholder="Ex.: Mercado Silva">
+    <label style="display:block;margin-top:12px"><strong>Senha de desbloqueio</strong></label>
+    <input class="license-input" id="licenseKeyInput" placeholder="Ex.: 7D-XXXX-XXXX-XXXX ou PRO-XXXX-XXXX-XXXX">
+    <div class="license-actions">
+      <button id="btnActivateLicense">Desbloquear / Ativar</button>
+      <button class="secondary" id="btnBackupLocked">Exportar backup da versão teste</button>
+      <button class="secondary" id="btnOpenDataFolderLocked">Abrir pasta de dados</button>
+    </div>
+    <p style="font-size:13px;margin-bottom:0"><strong>Importante:</strong> após 7 dias o sistema bloqueia. O backup da versão teste pode ser reaproveitado quando o cliente comprar a versão correta.</p>
+  </div>
+</div>
+
+<div class="app">
+  <aside id="sidebar">
+    <div class="side-brand-wrap">
+      <img class="side-logo" src="logo.png" alt="BLUE SKY logo">
+      <div>
+        <div class="brand">BLUE SKY</div>
+        <div class="subbrand">SCHEDULE PRO</div>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="active" data-target="heroTop"><span class="ico">🏠</span>Dashboard</button>
+      <button data-target="sec-escalas"><span class="ico">📋</span>Escalas</button>
+      <button data-target="sec-funcionarios"><span class="ico">👥</span>Funcionários</button>
+      <button data-target="sec-financeiro"><span class="ico">💰</span>Financeiro</button>
+      <button data-target="sec-resumo"><span class="ico">📈</span>Resumo</button>
+      <button data-target="sec-relatorios"><span class="ico">📄</span>Relatórios</button>
+      <button data-target="sec-admin"><span class="ico">⚙️</span>Admin</button>
+    </div>
+    <div class="hint">
+      <strong>Sugestões desta área</strong><br><br>
+      • Escolha a loja<br>
+      • Escolha todos ou um funcionário<br>
+      • Clique no dia e edite<br>
+      • Avance com Próximo dia<br>
+      • Salve somente no final da semana
+    </div>
+  </aside>
+
+  <main id="mainScroll">
+    <div class="hero" id="heroTop">
+      <div class="hero-inner">
+        <div class="hero-title">
+          <h1>BLUE SKY SOLUTIONS — SCHEDULE</h1>
+          <div class="program-subtitle">Programação Atual</div>
+          <div class="company-badge" id="companyBadge">Empresa: Cliente Teste • Modo teste</div>
+        </div>
+        <img class="hero-logo" src="logo.png" alt="BLUE SKY logo">
+      </div>
+      <div class="top-actions">
+        <button class="btn secondary" id="btnPrevWeek">◀ Semana</button>
+        <div class="pill" id="weekRangeHero">26/04/2026 até 02/05/2026</div>
+        <button class="btn secondary" id="btnNextWeek">Semana ▶</button>
+        <button class="btn" id="btnSaveWeekTop">💾 Salvar semana</button>
+      </div>
+      <div class="saved-msg" id="savedMsg">Semana salva com sucesso.</div>
+    </div>
+
+    <div class="store-tabs" id="storeTabs"></div>
+
+    <div class="cards" id="topCards"></div>
+
+    <div id="smartAlerts"></div>
+
+    <section class="section" id="sec-escalas">
+      <div class="section-header">
+        <h2>Escalas</h2>
+        <p>Filtro com opção Todos os funcionários, bordas destacadas, resumo do funcionário e salvamento real da semana.</p>
+      </div>
+      <div class="section-body">
+        <div class="section" style="margin:0 0 18px;border-radius:24px;background:rgba(255,255,255,.12)">
+          <div class="section-header" style="padding:14px 20px">
+            <h2 style="font-size:22px">Calendário</h2>
+            <p>Abra uma nova escala por período. Data sem escala salva aparece zerada para começar do zero.</p>
+          </div>
+          <div class="section-body" style="padding:18px 20px">
+            <div class="row filters">
+              <div class="field"><label>Data inicial da escala</label><input type="date" id="calendarDate" /></div>
+              <div class="field"><label>Período</label><select id="periodDays"><option value="7">7 dias</option><option value="14">14 dias</option><option value="21">21 dias</option></select></div>
+              <div class="field"><label>Escala aberta</label><div class="control" id="calendarWeekBox">--</div></div>
+              <div class="field"><label>Ação</label><button class="btn" id="btnOpenWeek">Abrir escala zerada</button></div>
+            </div>
+            <div class="row filters" style="margin-top:14px">
+              <div class="field"><label>Fonte - últimas 3 escalas salvas</label><select id="repeatSource"><option value="">Nenhuma escala salva encontrada</option></select></div>
+              <div class="field"><label>Período da fonte</label><div class="control" id="repeatSourceBox">--</div></div>
+              <div class="field"><label>Copiar para período atual</label><button class="small-btn" id="btnRepeatSchedule">Repetir escala escolhida</button></div>
+              <div class="field"><label>Observação</label><div class="control">Nova data fica zerada até clicar em repetir</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="row filters">
+          <div class="field">
+            <label>Filtro de funcionário</label>
+            <select id="employeeFilter"></select>
+          </div>
+          <div class="field">
+            <label>Dia para editar</label>
+            <select id="dayFilter"></select>
+          </div>
+          <div class="field">
+            <label>Resumo rápido do funcionário</label>
+            <div class="control" id="employeeQuickSummary">--</div>
+          </div>
+          <div class="field">
+            <label>Loja</label>
+            <div class="control" id="selectedStoreBox">Loja 1</div>
+          </div>
+        </div>
+        <div class="chips" id="dayChips"></div>
+        <div class="grid-wrap">
+          <table id="scheduleTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-edicao">
+      <div class="section-header">
+        <h2>Área de alterações</h2>
+        <p>Edite o dia, adicione quantas lojas/horários forem necessários, informe intervalos e salve a semana no final. A grade ordena automaticamente pelo primeiro horário.</p>
+      </div>
+      <div class="section-body">
+        <div class="edit-grid">
+          <div class="field">
+            <label>Funcionário selecionado</label>
+            <div class="control" id="editEmployeeName"></div>
+          </div>
+          <div class="field">
+            <label>Dia selecionado</label>
+            <div class="control" id="editDayLabel"></div>
+          </div>
+          <div class="field">
+            <label>Turno</label>
+            <select id="editShiftType">
+              <option>Manhã</option>
+              <option>Tarde</option>
+              <option>Noite</option>
+              <option>Folga</option>
+              <option>Personalizado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Loja da escala</label>
+            <select id="editStore"></select>
+          </div>
+          <div class="field">
+            <label>Horas calculadas</label>
+            <div class="control" id="editHours">0,0h</div>
+          </div>
+          <div class="field">
+            <label>Início <span class="mini">(personalizado)</span></label>
+            <input id="editStart" class="time-hidden" type="hidden" />
+            <div class="time-picker" id="editStartPicker"></div>
+            <div class="time-shortcuts" id="startShortcuts"></div>
+          </div>
+          <div class="field">
+            <label>Fim <span class="mini">(personalizado)</span></label>
+            <input id="editEnd" class="time-hidden" type="hidden" />
+            <div class="time-picker" id="editEndPicker"></div>
+            <div class="time-shortcuts" id="endShortcuts"></div>
+          </div>
+          <div class="field">
+            <label>Observação</label>
+            <textarea id="editObs" placeholder="Ex.: apoio, cobertura, caixa, abertura..."></textarea>
+          </div>
+          <div class="field">
+            <label>Intervalo</label>
+            <select id="editIntervalType">
+              <option value="">Sem intervalo</option>
+              <option>Almoço</option>
+              <option>Café</option>
+              <option>Janta</option>
+              <option>Descanso</option>
+              <option>Pausa rápida</option>
+              <option>Treinamento</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tempo do intervalo</label>
+            <select id="editIntervalMinutes">
+              <option value="5">5 minutos</option>
+              <option value="10">10 minutos</option>
+              <option value="15" selected>15 minutos</option>
+              <option value="20">20 minutos</option>
+              <option value="25">25 minutos</option>
+              <option value="30">30 minutos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Resumo do dia</label>
+            <div class="control" id="editDayCost">0,0h • R$ 0,00</div>
+          </div>
+          <div class="field" style="grid-column:span 2">
+            <label>Copiar escala de outro dia <span class="mini">(últimos 3 dias salvos)</span></label>
+            <select id="copyDaySource"><option value="">Nenhum dia anterior encontrado</option></select>
+          </div>
+          <div class="field" style="grid-column:span 2">
+            <label>Ação automática</label>
+            <div class="control" id="copyDayInfo">Escolha um dia para repetir no dia atual</div>
+          </div>
+          <div class="field">
+            <label>Escala pronta</label>
+            <select id="copyWeekSource"><option value="">Funcionário com escala pronta</option></select>
+          </div>
+          <div class="field">
+            <label>Repetir para</label>
+            <select id="copyWeekTarget"><option value="">Funcionário destino</option></select>
+          </div>
+          <div class="field">
+            <label>Copiar escala semanal</label>
+            <button class="small-btn" id="btnCopyEmployeeWeek" type="button">Repetir escala</button>
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <div class="control" id="copyEmployeeInfo">Filtre uma escala existente e repita para outro funcionário</div>
+          </div>
+        </div>
+
+        <div class="section" style="display:none;margin-top:18px;border-radius:24px;background:rgba(255,255,255,.13)">
+          <div class="section-header" style="padding:16px 20px">
+            <h2 style="font-size:22px">Segundo horário no mesmo dia</h2>
+            <p>Use quando o mesmo funcionário trabalhar em duas lojas no mesmo dia. Ex.: 05:00–10:00 Loja 1 e 11:00–18:00 Loja 2.</p>
+          </div>
+          <div class="section-body" style="padding:18px 20px">
+            <div class="edit-grid">
+              <div class="field">
+                <label>Segundo turno</label>
+                <select id="editShiftType2">
+                  <option value="">Não usar</option>
+                  <option>Manhã</option>
+                  <option>Tarde</option>
+                  <option>Noite</option>
+                  <option>Personalizado</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Loja do segundo horário</label>
+                <select id="editStore2"></select>
+              </div>
+              <div class="field">
+                <label>Início 2</label>
+                <input id="editStart2" class="time-hidden" type="hidden" />
+                <div class="time-picker" id="editStart2Picker"></div>
+                <div class="time-shortcuts" id="startShortcuts2"></div>
+              </div>
+              <div class="field">
+                <label>Fim 2</label>
+                <input id="editEnd2" class="time-hidden" type="hidden" />
+                <div class="time-picker" id="editEnd2Picker"></div>
+                <div class="time-shortcuts" id="endShortcuts2"></div>
+              </div>
+              <div class="field">
+                <label>Horas do segundo horário</label>
+                <div class="control" id="editHours2">0,0h</div>
+              </div>
+              <div class="field" style="grid-column:span 3">
+                <label>Observação do segundo horário</label>
+                <input id="editObs2" placeholder="Ex.: troca para Loja 2, apoio, fechamento..." />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-strip" id="editSummaryStrip"></div>
+
+        <div class="edit-actions">
+          <button class="btn btn-dark" id="btnApplyDay">Aplicar no dia</button>
+          <button class="small-btn" id="btnNextDay">Próximo dia ▶</button>
+          <button class="small-btn" id="btnDeleteSchedule" style="display:none;background:#b91c1c;color:white;border-color:#fecaca">🗑️ Excluir escala selecionada</button>
+          <button class="btn" id="btnSaveWeekBottom">💾 Salvar semana</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-loja-funcionamento">
+      <div class="section-header">
+        <h2>Controle de Funcionamento da Loja</h2>
+        <p>Configure a abertura e o fechamento de cada loja. O sistema valida automaticamente ao trocar de dia, avançar dia, trocar semana ou salvar semana.</p>
+      </div>
+      <div class="section-body">
+        <div class="store-hours-grid">
+          <div class="field">
+            <label>Loja</label>
+            <select id="storeHoursSelect"></select>
+          </div>
+          <div class="field">
+            <label>Tempo aberto</label>
+            <div class="control" id="storeOpenDuration">0,0h</div>
+          </div>
+          <div class="field">
+            <label>Início <span class="mini">(AM/PM)</span></label>
+            <input id="storeOpenTime" class="time-hidden" type="hidden" />
+            <div class="time-picker" id="storeOpenTimePicker"></div>
+          </div>
+          <div class="field">
+            <label>Fim <span class="mini">(AM/PM)</span></label>
+            <input id="storeCloseTime" class="time-hidden" type="hidden" />
+            <div class="time-picker" id="storeCloseTimePicker"></div>
+          </div>
+          <div class="field">
+            <label>Ação</label>
+            <button class="btn" id="btnSaveStoreHours">Salvar horário</button>
+          </div>
+        </div>
+        <div class="store-status-box" id="storeHoursStatus">Loja pronta para validação.</div>
+        <div class="store-mini-help">
+          🟢 Escala correta: não mostra mensagem.<br>
+          🟡 Tempo disponível: mostra “Ainda existem horários disponíveis. Deseja continuar?”<br>
+          🔴 Tempo ultrapassado: mostra “A escala ultrapassou o tempo da loja. Deseja continuar?”<br>
+          OK continua. Cancelar volta para corrigir.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-funcionarios">
+      <div class="section-header">
+        <h2>Funcionários / Alterações</h2>
+        <p>Aba para cadastrar novo funcionário, alterar nome, cargo, loja, valor por hora, configurações e salvar tudo no final.</p>
+      </div>
+      <div class="section-body">
+        <div class="row filters">
+          <div class="field"><label>Funcionário</label><select id="cfgEmployee"></select></div>
+          <div class="field"><label>Nome</label><input id="cfgName" /></div>
+          <div class="field"><label>Cargo</label><input id="cfgRole" /></div>
+          <div class="field"><label>Loja</label><select id="cfgStore"></select></div>
+          <div class="field"><label>Valor por hora</label><input id="cfgRate" type="number" step="0.01" /></div>
+          <div class="field"><label>Limite semanal</label><input id="cfgLimit" type="number" step="0.5" /></div>
+          <div class="field"><label>Status</label><select id="cfgStatus"><option>Ativo</option><option>Férias</option><option>Inativo</option></select></div>
+          <div class="field"><label>Departamento</label><input id="cfgDept" /></div>
+        </div>
+        <div class="field" style="margin-top:16px"><label>Observação / Configurações</label><textarea id="cfgObs" placeholder="Ex.: turno preferencial, restrição de horário, observações internas, cargo, departamento, status, limite semanal, loja..."></textarea></div>
+        <div class="report-actions" style="margin-top:16px">
+          <button class="btn btn-dark" id="btnNewEmployee">Novo funcionário</button>
+          <button class="btn" id="btnSaveEmployee">Salvar alterações</button>
+          <button class="small-btn" id="btnDeleteEmployee">Excluir funcionário</button>
+        </div>
+        <div class="note" style="margin-top:12px">Sugestões incluídas nesta aba: nome, cargo, loja, departamento, valor por hora, limite semanal, status e observações/configurações.</div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-financeiro">
+      <div class="section-header">
+        <h2>Financeiro</h2>
+        <p>Totais do dia, da semana, do mês e comparativos do funcionário selecionado.</p>
+      </div>
+      <div class="section-body">
+        <div class="summary-strip" id="financeCards"></div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-resumo">
+      <div class="section-header">
+        <h2>Gráficos de desempenho</h2>
+        <div class="summary-tools">
+          <label class="check-clean"><input type="checkbox" id="toggleChartSummary"> Exibir resumo</label>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="charts">
+          <div class="chart-card">
+            <h3>Comparativo de horas — dia, semana e mês</h3>
+            <div class="legend" id="legendHours"></div>
+            <div class="chart-layout">
+              <svg id="chartHoursMetrics" width="100%" height="260"></svg>
+              <div class="chart-side" id="sideHoursMetrics"></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Comparativo de valores — dia, semana e mês</h3>
+            <div class="legend" id="legendValues"></div>
+            <div class="chart-layout">
+              <svg id="chartValuesMetrics" width="100%" height="260"></svg>
+              <div class="chart-side" id="sideValuesMetrics"></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Comparativo de horas por dia</h3>
+            <div class="chart-layout">
+              <svg id="chartHoursDaily" width="100%" height="260"></svg>
+              <div class="chart-side" id="sideHoursDaily"></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Comparativo de valores por dia</h3>
+            <div class="chart-layout">
+              <svg id="chartValuesDaily" width="100%" height="260"></svg>
+              <div class="chart-side" id="sideValuesDaily"></div>
+            </div>
+          </div>
+          <div class="chart-card" style="grid-column:1 / -1">
+            <h3>Relatório visual consolidado</h3>
+            <div class="note">Use esta área para imprimir um comparativo geral com todos os gráficos.</div>
+            <div class="report-actions" style="margin-top:12px">
+              <button class="btn" id="btnChartsReport">Gerar relatório com gráficos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sec-relatorios">
+      <div class="section-header">
+        <h2>Relatórios</h2>
+        <p>PDF/Impressão com período, todos os funcionários ou funcionário individual. Relatório do funcionário sem mostrar valores.</p>
+      </div>
+      <div class="section-body">
+        <div class="row filters">
+          <div class="field"><label>Data inicial</label><input type="date" id="repStart" /></div>
+          <div class="field"><label>Data final</label><input type="date" id="repEnd" /></div>
+          <div class="field"><label>Funcionário</label><select id="repEmployee"></select></div>
+          <div class="field"><label>Tipo</label><select id="repType"><option value="all">Relatório de escalas</option><option value="employee">Relatório do funcionário</option><option value="employee_final">Escala fim funcionário</option><option value="charts">Relatório com gráficos</option></select></div>
+        </div>
+        <div class="report-actions" style="margin-top:16px">
+          <button class="btn" id="btnOpenReport">Gerar PDF / Impressão</button>
+          <button class="small-btn" id="btnExportCsv">Exportar Excel/CSV</button>
+          <button class="small-btn" id="btnExportJson">Exportar backup JSON</button>
+          <button class="small-btn" id="btnExportMobile">📱 Exportar para celular</button>
+        </div>
+        <div class="note" style="margin-top:12px">Folga aparece em amarelo em todos os relatórios. Relatório do funcionário e Escala fim funcionário mostram a soma das horas semanais sem valores.</div>
+      </div>
+    </section>
+    <section class="section" id="sec-admin">
+      <div class="section-header">
+        <h2>Administração / Segurança</h2>
+        <p>Backup automático, exportação, controle de versão e ferramentas para manter o sistema rápido e seguro.</p>
+      </div>
+      <div class="section-body">
+        <div class="admin-grid">
+          <div class="card">
+            <div class="label">Versão</div>
+            <div class="value" style="font-size:24px">v3.0 COMERCIAL</div>
+            <div class="status-line">Versão comercial completa: teste controlado, ativação PRO definitiva, backup, relatórios e impressão profissional.</div>
+          </div>
+          <div class="card">
+            <div class="label">Backup automático</div>
+            <div class="value" style="font-size:24px" id="backupStatus">Ativo</div>
+            <div class="report-actions" style="margin-top:12px">
+              <button class="small-btn" id="btnManualBackup">Fazer backup agora</button>
+              <button class="small-btn" id="btnOpenDataFolder">Abrir pasta de dados</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="label">Usuário atual</div>
+            <div class="value" style="font-size:24px" id="currentUserBox">Administrador</div>
+            <div class="status-line">Modo local. As alterações ficam registradas no histórico interno.</div>
+          </div>
+        </div>
+        <div class="section" style="margin-top:18px;border-radius:24px;background:rgba(255,255,255,.13)">
+          <div class="section-header" style="padding:16px 20px"><h2 style="font-size:22px">Ferramentas rápidas</h2></div>
+          <div class="section-body" style="padding:18px 20px">
+            <div class="report-actions">
+              <button class="btn btn-dark" id="btnCopyPreviousWeek">Copiar semana anterior</button>
+              <button class="btn" id="btnOptimizeSystem">Otimizar / Limpar cache</button>
+              <button class="small-btn" id="btnExportCsvAdmin">Exportar Excel/CSV</button>
+              <button class="small-btn" id="btnExportMobileAdmin">📱 Exportar para celular</button>
+            </div>
+            <div class="status-line" id="adminStatus">Sistema pronto para uso offline, portable e instalável.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = 'blue_sky_schedule_graficos_limpo_base_corrigida_v4';
+const APP_VERSION = '2.3.0 PRO CONTROLE FUNCIONAMENTO LOJA';
+let renderTimer=null;
+let backupTimer=null;
+let lastBackupAt='';
+let cachedWeekKey='';
+let cachedWeekMetrics=null;
+const COLORS = ['#f0c83a','#2f6fff','#28b36a','#7d56ff','#e0516a','#00a6c8','#ff8b2c'];
+const SHIFT_PRESETS = {
+  'Manhã': {start:'08:00', end:'18:00'},
+  'Tarde': {start:'13:00', end:'22:00'},
+  'Noite': {start:'18:00', end:'22:00'},
+  'Folga': {start:'', end:''},
+  'Personalizado': {start:'08:00', end:'13:00'}
+};
+let state = {
+  stores:['Todas','Loja 1','Loja 2','Loja 3','Loja 4','Loja 5'],
+  storeHours:{
+    'Loja 1':{open:'05:30',close:'22:30'},
+    'Loja 2':{open:'05:30',close:'22:30'},
+    'Loja 3':{open:'05:30',close:'22:30'},
+    'Loja 4':{open:'05:30',close:'22:30'},
+    'Loja 5':{open:'05:30',close:'22:30'}
+  },
+  employees:[
+    {id:'e1',name:'Carlo Dias',role:'Supervisor',dept:'Operação',store:'Loja 1',status:'Ativo',hourly:20,weeklyLimit:44,obs:''},
+    {id:'e2',name:'Julia Ruiz',role:'Atendente',dept:'Loja',store:'Loja 2',status:'Ativo',hourly:28,weeklyLimit:44,obs:''},
+    {id:'e3',name:'Isabel Pedro',role:'Caixa',dept:'Frente',store:'Loja 3',status:'Ativo',hourly:18,weeklyLimit:40,obs:''},
+    {id:'e4',name:'Manuel López',role:'Estoque',dept:'Estoque',store:'Loja 4',status:'Ativo',hourly:19,weeklyLimit:44,obs:''},
+    {id:'e5',name:'Jose Geraldo',role:'Apoio',dept:'Operação',store:'Loja 5',status:'Ativo',hourly:17,weeklyLimit:40,obs:''}
+  ],
+  startDate:'2026-04-26',
+  periodDays:7,
+  repeatBack:3,
+  repeatSourceStart:'',
+  selectedEmployee:'all',
+  selectedStore:'Todas',
+  selectedDay:'2026-04-26',
+  editEmployeeId:'e1',
+  schedules:{},
+  configEmployee:'e1',
+  weekDirty:false,
+  dirtyEmployeeId:null
+};
+
+
+function saveLocal(){
+  try{
+    state.lastSavedAt=new Date().toISOString();
+    state.version=APP_VERSION;
+    state.weekDirty=false;
+    state.dirtyEmployeeId=null;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    requestAutoBackup('auto');
+    return true;
+  }catch(e){
+    state.weekDirty=true;
+    return false;
+  }
+}
+
+function requestAutoBackup(reason='auto'){
+  clearTimeout(backupTimer);
+  backupTimer=setTimeout(()=>createBackup(reason), 1200);
+}
+async function createBackup(reason='manual'){
+  const payload={reason, exportedAt:new Date().toISOString(), version:APP_VERSION, state};
+  try{
+    if(window.blueSkyApi && window.blueSkyApi.backupData){
+      const res=await window.blueSkyApi.backupData(payload);
+      lastBackupAt=new Date().toLocaleString('pt-BR');
+      const el=document.getElementById('backupStatus'); if(el) el.textContent='Ativo • '+lastBackupAt;
+      const st=document.getElementById('adminStatus'); if(st) st.textContent='Backup salvo em: '+(res.file||'pasta de dados');
+      return res;
+    }
+    localStorage.setItem(STORAGE_KEY+'_backup_'+Date.now(), JSON.stringify(payload));
+    lastBackupAt=new Date().toLocaleString('pt-BR');
+    return {ok:true, file:'localStorage'};
+  }catch(err){
+    const st=document.getElementById('adminStatus'); if(st) st.textContent='Atenção: backup não foi concluído. '+err.message;
+    return {ok:false, error:err.message};
+  }
+}
+function mergeDefaults(saved, defaults){
+  const out=Object.assign({}, defaults, saved||{});
+  if(!Array.isArray(out.stores) || out.stores.length<2) out.stores=defaults.stores;
+  if(!out.storeHours || typeof out.storeHours!=='object') out.storeHours=defaults.storeHours;
+  ['Loja 1','Loja 2','Loja 3','Loja 4','Loja 5'].forEach(l=>{
+    if(!out.storeHours[l]) out.storeHours[l]={open:'05:30',close:'22:30'};
+    out.storeHours[l].open=normalizeTimeValue(out.storeHours[l].open)||'05:30';
+    out.storeHours[l].close=normalizeTimeValue(out.storeHours[l].close)||'22:30';
+  });
+  if(!Array.isArray(out.employees) || out.employees.length===0) out.employees=defaults.employees;
+  if(!out.schedules || typeof out.schedules!=='object') out.schedules={};
+  out.startDate=out.startDate||defaults.startDate;
+  out.periodDays=Number(out.periodDays||defaults.periodDays||7);
+  if(![7,14,21].includes(out.periodDays)) out.periodDays=7;
+  out.repeatBack=Number(out.repeatBack||3);
+  if(![1,2,3].includes(out.repeatBack)) out.repeatBack=3;
+  out.repeatSourceStart=out.repeatSourceStart||'';
+  out.selectedEmployee=out.selectedEmployee||'all';
+  out.selectedStore=out.selectedStore||'Todas';
+  out.selectedDay=out.selectedDay||out.startDate;
+  out.editEmployeeId=out.editEmployeeId || out.employees[0]?.id || '';
+  out.configEmployee=out.configEmployee || out.employees[0]?.id || '';
+  out.weekDirty=false; out.dirtyEmployeeId=null;
+  return out;
+}
+function loadLocal(){
+  const defaults=JSON.parse(JSON.stringify(state));
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw){try{state=mergeDefaults(JSON.parse(raw), defaults);}catch(e){state=defaults;}}
+  else state=defaults;
+}
+
+function fmtMoney(v){return 'R$ ' + Number(v).toFixed(2).replace('.',',');}
+function fmtHours(v){return Number(v).toFixed(1).replace('.',',') + 'h';}
+function parseDate(s){return new Date(s+'T12:00:00');}
+function iso(d){return d.toISOString().slice(0,10);}
+function addDays(s,n){const d=parseDate(s); d.setDate(d.getDate()+n); return iso(d);}
+function brDate(s){const [y,m,d]=s.split('-'); return `${d}/${m}/${y}`;}
+function periodLength(){return Number(state.periodDays||7);}
+function datesForPeriod(start,len=periodLength()){return Array.from({length:len},(_,i)=>addDays(start,i));}
+function weekDates(start){return datesForPeriod(start, periodLength());}
+function dayName(i){return ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][i];}
+function dayNameFromDate(s){return dayName(parseDate(s).getDay());}
+function brDateWithDay(s){return `${dayNameFromDate(s)} ${brDate(s)}`;}
+function titleCaseWord(w){if(!w)return ''; return w.charAt(0).toLocaleUpperCase('pt-BR') + w.slice(1).toLocaleLowerCase('pt-BR');}
+function shortName(name){
+  if(!name) return '';
+  const ignore=['de','da','do','das','dos','e'];
+  const parts=String(name).trim().split(/\s+/).filter(Boolean);
+  if(parts.length<=1) return titleCaseWord(parts[0]||'');
+  const first=parts[0];
+  let last=parts[parts.length-1];
+  for(let i=parts.length-1;i>0;i--){
+    if(!ignore.includes(parts[i].toLocaleLowerCase('pt-BR'))){last=parts[i]; break;}
+  }
+  return `${titleCaseWord(first)} ${titleCaseWord(last)}`;
+}
+function normalizeTimeValue(v){
+  if(v===null||v===undefined) return '';
+  let t=String(v).trim();
+  if(!t) return '';
+  // Aceita formatos personalizados: 12:15, 12-15, 12.15, 12h15, 1215, 12 15
+  t=t.replace(/[hH.\-,; ]+/g,':').replace(/:+/g,':');
+  if(/^\d{1,2}$/.test(t)) t=t.padStart(2,'0')+':00';
+  if(/^\d{3,4}$/.test(t)){
+    const raw=t.padStart(4,'0');
+    t=raw.slice(0,2)+':'+raw.slice(2);
+  }
+  const m=t.match(/^(\d{1,2}):(\d{1,2})$/);
+  if(!m) return '';
+  const h=Number(m[1]), min=Number(m[2]);
+  if(h<0||h>23||min<0||min>59) return '';
+  return `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}`;
+}
+function normalizeTimeInput(id){
+  const el=document.getElementById(id); if(!el) return '';
+  const v=normalizeTimeValue(el.value);
+  if(el.value && !v){ alert('Horário inválido. Use o formato 18:30.'); el.focus(); return ''; }
+  el.value=v;
+  return v;
+}
+function diffHours(a,b){a=normalizeTimeValue(a); b=normalizeTimeValue(b); if(!a||!b)return 0; const [ah,am]=a.split(':').map(Number); const [bh,bm]=b.split(':').map(Number); let total=(bh*60+bm)-(ah*60+am); if(total<0) total+=24*60; return total/60;}
+function minutesFromTime(t){t=normalizeTimeValue(t); if(!t)return null; const [h,m]=t.split(':').map(Number); if(Number.isNaN(h)||Number.isNaN(m)) return null; return h*60+m;}
+function rangesOverlap(a,b){
+  let a1=minutesFromTime(a.start), a2=minutesFromTime(a.end), b1=minutesFromTime(b.start), b2=minutesFromTime(b.end);
+  if(a1===null||a2===null||b1===null||b2===null) return false;
+  if(a2<=a1) a2+=1440;
+  if(b2<=b1) b2+=1440;
+  return a1 < b2 && b1 < a2;
+}
+
+function fmtTimeFromMinutes(total){
+  total=((Math.round(total)%1440)+1440)%1440;
+  const h=Math.floor(total/60), m=total%60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+function entryEndWithIntervalMinutes(entry){
+  let start=minutesFromTime(entry.start), end=minutesFromTime(entry.end);
+  if(start===null||end===null) return null;
+  if(end<=start) end+=1440;
+  return end + Number(entry.intervalMinutes||0);
+}
+function rangesOverlapWithInterval(a,b){
+  let a1=minutesFromTime(a.start), a2=entryEndWithIntervalMinutes(a), b1=minutesFromTime(b.start), b2=entryEndWithIntervalMinutes(b);
+  if(a1===null||a2===null||b1===null||b2===null) return false;
+  if(b2<=b1) b2+=1440;
+  return a1 < b2 && b1 < a2;
+}
+function findIntervalBlock(entries){
+  for(let i=0;i<entries.length;i++){
+    for(let j=i+1;j<entries.length;j++){
+      if(!rangesOverlap(entries[i], entries[j]) && rangesOverlapWithInterval(entries[i], entries[j])){
+        const first=(minutesFromTime(entries[i].start)<=minutesFromTime(entries[j].start)) ? entries[i] : entries[j];
+        const second= first===entries[i] ? entries[j] : entries[i];
+        return {first, second, available:fmtTimeFromMinutes(entryEndWithIntervalMinutes(first))};
+      }
+    }
+  }
+  return null;
+}
+
+function findOverlap(entries){
+  for(let i=0;i<entries.length;i++){for(let j=i+1;j<entries.length;j++){if(rangesOverlap(entries[i],entries[j])) return [entries[i],entries[j]];}}
+  return null;
+}
+function validateWeekNoOverlap(empId){
+  const emp=getEmployee(empId);
+  for(const d of weekDates(state.startDate)){
+    const entries=dayEntries(empId,d);
+    const overlap=findOverlap(entries);
+    if(overlap){
+      alert(
+        `AVISO DE SOBREPOSIÇÃO DE HORÁRIO\n\n` +
+        `${emp ? emp.name : 'Funcionário'} possui sobreposição em ${brDateWithDay(d)}.\n\n` +
+        `1º turno: ${overlap[0].start} até ${overlap[0].end} — ${overlap[0].store}\n` +
+        `2º turno: ${overlap[1].start} até ${overlap[1].end} — ${overlap[1].store}\n\n` +
+        `A semana NÃO foi salva. Corrija esse horário antes de finalizar.`
+      );
+      state.selectedDay=d;
+      state.editEmployeeId=empId;
+      state.selectedEmployee=empId;
+      renderAll(false);
+      document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});
+      return false;
+    }
+  }
+  return true;
+}
+
+function markWeekDirty(empId){
+  state.dirtyEmployeeId=empId || selectedEmpForEdit();
+  const ok=saveLocal();
+  if(ok){state.weekDirty=false; state.dirtyEmployeeId=null;}
+  else {state.weekDirty=true;}
+}
+function clearWeekDirty(){state.weekDirty=false; state.dirtyEmployeeId=null; saveLocal();}
+
+function dirtyEmployeeName(){const emp=getEmployee(state.dirtyEmployeeId || selectedEmpForEdit()); return emp ? emp.name : 'funcionário selecionado';}
+window.addEventListener('beforeunload', function(e){
+  if(state.weekDirty){
+    const msg='Existe alteração que não conseguiu ser salva automaticamente para ' + dirtyEmployeeName() + '. Deseja sair sem salvar?';
+    e.preventDefault();
+    e.returnValue=msg;
+    return msg;
+  }
+});
+function getEmployee(id){return state.employees.find(e=>e.id===id);}
+function ensureSchedules(){
+  // Sem escala automática: datas novas começam zeradas.
+  state.employees.forEach((emp)=>{
+    if(!state.schedules[emp.id]) state.schedules[emp.id]={};
+    weekDates(state.startDate).forEach((date)=>{
+      if(!state.schedules[emp.id][date]){
+        state.schedules[emp.id][date]={shift:'Folga',start:'',end:'',obs:'',store:emp.store||'Loja 1',entries:[]};
+      }
+      if(!state.schedules[emp.id][date].store) state.schedules[emp.id][date].store = emp.store || 'Loja 1';
+    });
+  });
+}
+function normalizeEntries(item, emp){
+  if(!item) return [];
+  if(Array.isArray(item.entries)) return item.entries.filter(x=>x && x.shift!=='Folga' && x.start && x.end);
+  if(item.shift==='Folga' || (!item.start && !item.end)) return [];
+  return [{shift:item.shift||'Personalizado', start:item.start||'', end:item.end||'', obs:item.obs||'', store:item.store||(emp&&emp.store)||'Loja 1', intervalType:item.intervalType||'', intervalMinutes:Number(item.intervalMinutes||0)}].filter(x=>x.start && x.end);
+}
+function makeDayData(entries, emp){
+  entries=(entries||[]).filter(x=>x && x.start && x.end).map(x=>({shift:x.shift||'Personalizado',start:x.start,end:x.end,obs:x.obs||'',store:x.store||(emp&&emp.store)||'Loja 1',intervalType:x.intervalType||'',intervalMinutes:Number(x.intervalMinutes||0)}));
+  if(entries.length===0) return {shift:'Folga',start:'',end:'',obs:'',store:(emp&&emp.store)||'Loja 1',entries:[]};
+  const first=entries[0];
+  return {shift:first.shift,start:first.start,end:first.end,obs:first.obs||'',store:first.store,entries};
+}
+function emptyDayData(emp){
+  return {shift:'Folga',start:'',end:'',obs:'',store:(emp&&emp.store)||'Loja 1',entries:[]};
+}
+function clearPeriodSchedule(start=state.startDate){
+  const dates=weekDates(start);
+  state.employees.forEach(emp=>{
+    if(!state.schedules[emp.id]) state.schedules[emp.id]={};
+    dates.forEach(d=>{ state.schedules[emp.id][d]=emptyDayData(emp); });
+  });
+}
+function getDayData(empId,date){ensureSchedules(); const emp=getEmployee(empId); if(!state.schedules[empId]) state.schedules[empId]={}; if(!state.schedules[empId][date]) return makeDayData([],emp); const raw=state.schedules[empId][date]; return makeDayData(normalizeEntries(raw,emp), emp);}
+function setDayData(empId,date,data){ensureSchedules(); const emp=getEmployee(empId); state.schedules[empId][date]=makeDayData(data.entries||normalizeEntries(data,emp), emp);}
+function rawDayData(empId,date){return state.schedules && state.schedules[empId] ? state.schedules[empId][date] : null;}
+function dayEntries(empId,date){
+  const emp=getEmployee(empId);
+  return normalizeEntries(getDayData(empId,date), emp).sort((a,b)=>{
+    const sa=minutesFromTime(a.start) ?? 99999;
+    const sb=minutesFromTime(b.start) ?? 99999;
+    const ea=minutesFromTime(a.end) ?? 99999;
+    const eb=minutesFromTime(b.end) ?? 99999;
+    return (sa-sb) || (ea-eb) || String(a.store||'').localeCompare(String(b.store||''));
+  });
+}
+function safeReportHours(empId,date){return employeeHoursForDay(empId,date);}
+function datesBetween(start,end){const out=[]; for(let d=start; parseDate(d)<=parseDate(end); d=addDays(d,1)) out.push(d); return out;}
+function reportEmployeesForPeriod(empId,start,end){
+  const dates=datesBetween(start,end);
+  const base=(empId==='all' ? state.employees : [getEmployee(empId)].filter(Boolean));
+  if(state.selectedStore==='Todas') return base;
+  return base.filter(e=>dates.some(d=>{const item=rawDayData(e.id,d); return (item && item.store===state.selectedStore) || e.store===state.selectedStore;}));
+}
+function hasReportDataForPeriod(start,end,empId){
+  const dates=datesBetween(start,end);
+  return reportEmployeesForPeriod(empId,start,end).some(e=>dates.some(d=>safeReportHours(e.id,d)>0));
+}
+function showNoReportAlert(){alert('Não existe relatório para o período selecionado.');}
+function employeeMatchesStoreForWeek(e){
+  if(state.selectedStore==='Todas') return true;
+  return weekDates(state.startDate).some(d => getDayData(e.id,d).store === state.selectedStore) || e.store===state.selectedStore;
+}
+function filteredEmployees(){
+  return state.employees.filter(e => employeeMatchesStoreForWeek(e) && (state.selectedEmployee==='all' || e.id===state.selectedEmployee));
+}
+function employeeHoursForWeek(empId){return weekDates(state.startDate).reduce((s,d)=>s+employeeHoursForDay(empId,d),0);}
+function employeeHoursForDay(empId,date){return dayEntries(empId,date).reduce((s,x)=>s+diffHours(x.start,x.end),0);}
+function employeeValueForWeek(empId){const emp=getEmployee(empId); return employeeHoursForWeek(empId)*emp.hourly;}
+function employeeValueForDay(empId,date){const emp=getEmployee(empId); return employeeHoursForDay(empId,date)*emp.hourly;}
+function allHoursDay(date){return state.employees.filter(e=>employeeMatchesStoreForWeek(e)).reduce((s,e)=>s+employeeHoursForDay(e.id,date),0);}
+function allHoursWeek(){return state.employees.filter(e=>employeeMatchesStoreForWeek(e)).reduce((s,e)=>s+employeeHoursForWeek(e.id),0);}
+function allValueWeek(){return state.employees.filter(e=>employeeMatchesStoreForWeek(e)).reduce((s,e)=>s+employeeValueForWeek(e.id),0);}
+function getWeekMetrics(){
+  const key=state.startDate+'|'+state.selectedStore+'|'+JSON.stringify(state.schedules);
+  if(cachedWeekKey===key && cachedWeekMetrics) return cachedWeekMetrics;
+  cachedWeekKey=key;
+  cachedWeekMetrics={hours:allHoursWeek(), value:allValueWeek(), day:allHoursDay(state.selectedDay)};
+  return cachedWeekMetrics;
+}
+function projectionMonth(){return allValueWeek()*4;}
+function daysWorkedInWeek(empId){return weekDates(state.startDate).filter(d=>employeeHoursForDay(empId,d)>0).length;}
+function averageHoursDay(empId){const days=daysWorkedInWeek(empId); return days ? employeeHoursForWeek(empId)/days : 0;}
+function employeeSortStartForDay(empId,date){
+  const entries=dayEntries(empId,date);
+  if(!entries.length) return 99999;
+  return Math.min(...entries.map(x=>minutesFromTime(x.start) ?? 99999));
+}
+function employeeSortEndForDay(empId,date){
+  const entries=dayEntries(empId,date);
+  if(!entries.length) return 99999;
+  return Math.max(...entries.map(x=>minutesFromTime(x.end) ?? 99999));
+}
+
+
+function storeListOnly(){return ['Loja 1','Loja 2','Loja 3','Loja 4','Loja 5'];}
+function renderStoreHoursPanel(){
+  const sel=document.getElementById('storeHoursSelect'); if(!sel) return;
+  const current=sel.value || state.selectedStore || 'Loja 1';
+  sel.innerHTML=storeListOnly().map(l=>`<option>${l}</option>`).join('');
+  sel.value=storeListOnly().includes(current) ? current : 'Loja 1';
+  const cfg=state.storeHours[sel.value] || {open:'05:30',close:'22:30'};
+  setTimePickerValue('storeOpenTime', cfg.open);
+  setTimePickerValue('storeCloseTime', cfg.close);
+  updateStoreOpenDuration();
+  updateStoreHoursStatus(sel.value);
+}
+function saveStoreHours(){
+  updateHiddenFromPicker('storeOpenTime');
+  updateHiddenFromPicker('storeCloseTime');
+  const loja=document.getElementById('storeHoursSelect')?.value || 'Loja 1';
+  const open=normalizeTimeValue(document.getElementById('storeOpenTime')?.value);
+  const close=normalizeTimeValue(document.getElementById('storeCloseTime')?.value);
+  if(!open || !close){alert('Informe abertura e fechamento no formato AM/PM. Exemplo: 05:30 AM e 10:30 PM.'); return false;}
+  if(open===close){alert('A abertura e o fechamento não podem ser iguais.'); return false;}
+  state.storeHours[loja]={open,close};
+  updateStoreOpenDuration();
+  saveLocal();
+  updateStoreHoursStatus(loja, 'Horário salvo com sucesso.');
+  return true;
+}
+function updateStoreOpenDuration(){
+  const box=document.getElementById('storeOpenDuration'); if(!box) return;
+  const open=normalizeTimeValue(document.getElementById('storeOpenTime')?.value);
+  const close=normalizeTimeValue(document.getElementById('storeCloseTime')?.value);
+  box.textContent = (open && close) ? fmtHours(diffHours(open, close)) : '0,0h';
+}
+function updateStoreHoursStatus(loja, prefix=''){
+  const box=document.getElementById('storeHoursStatus'); if(!box) return;
+  const cfg=state.storeHours[loja] || {open:'05:30',close:'22:30'};
+  const totalAberto=fmtHours(diffHours(cfg.open,cfg.close));
+  const result=validateStoreDayCoverage(state.selectedDay, loja);
+  const base=`${loja}: funcionamento ${cfg.open} até ${cfg.close} • aberto ${totalAberto} • ${brDateWithDay(state.selectedDay)}`;
+  let status='🟢 Escala correta para o dia selecionado.';
+  if(result.status==='missing') status='🟡 Ainda existem horários disponíveis para completar este dia.';
+  if(result.status==='over') status='🔴 A escala ultrapassou o tempo de funcionamento da loja.';
+  box.textContent=(prefix ? prefix+' • ' : '') + base + ' • ' + status;
+}
+function normalizeRangeForCompare(start,end){
+  let a=minutesFromTime(start), b=minutesFromTime(end);
+  if(a===null||b===null) return null;
+  if(b<=a) b+=1440;
+  return [a,b];
+}
+function validateStoreDayCoverage(date, loja){
+  const cfg=state.storeHours?.[loja];
+  if(!cfg || !cfg.open || !cfg.close) return {status:'ok'};
+  const target=normalizeRangeForCompare(cfg.open,cfg.close);
+  if(!target) return {status:'ok'};
+  const [open,close]=target;
+  const ranges=[];
+  let over=false;
+  state.employees.forEach(emp=>{
+    dayEntries(emp.id,date).filter(e=>e.store===loja).forEach(e=>{
+      let r=normalizeRangeForCompare(e.start,e.end); if(!r) return;
+      let [a,b]=r;
+      // Ajuste para turnos depois da meia-noite quando a loja também fecha no dia seguinte.
+      if(close>1440 && b<=open){a+=1440; b+=1440;}
+      if(a<open || b>close) over=true;
+      const ca=Math.max(a,open), cb=Math.min(b,close);
+      if(cb>ca) ranges.push([ca,cb]);
+    });
+  });
+  if(over) return {status:'over'};
+  if(!ranges.length) return {status:'missing'};
+  ranges.sort((x,y)=>x[0]-y[0]);
+  let coveredStart=open, coveredEnd=open;
+  for(const [a,b] of ranges){
+    if(a>coveredEnd) return {status:'missing'};
+    coveredEnd=Math.max(coveredEnd,b);
+    if(coveredEnd>=close) return {status:'ok'};
+  }
+  return coveredEnd>=close ? {status:'ok'} : {status:'missing'};
+}
+function validateDayBeforeNavigation(date, scopeStore){
+  // Popup desativado: mantém somente o aviso visual/colorido na tela.
+  // A navegação continua normalmente ao trocar dia, avançar semana ou salvar.
+  return true;
+}
+function storeScopeForCurrentDay(){
+  const editStore=document.getElementById('editStore')?.value;
+  if(editStore && editStore!=='Todas') return editStore;
+  return state.selectedStore || 'Todas';
+}
+
+function selectedEmpForEdit(){return state.selectedEmployee==='all' ? state.editEmployeeId : state.selectedEmployee;}
+function selectedEmployeeSummary(){
+  const id = selectedEmpForEdit();
+  const emp=getEmployee(id); if(!emp) return '--';
+  const worked = daysWorkedInWeek(id);
+  return `${shortName(emp.name)} • média ${fmtHours(averageHoursDay(id))}/dia • ${worked} dia(s) trabalhado(s) • semana ${fmtHours(employeeHoursForWeek(id))} • custo ${fmtMoney(employeeValueForWeek(id))}`;
+}
+
+function renderStoreTabs(){
+  const box=document.getElementById('storeTabs');
+  box.innerHTML='';
+  ['Todas','Loja 1','Loja 2','Loja 3','Loja 4','Loja 5'].forEach(store=>{
+    const b=document.createElement('button'); b.className='store-tab'+(state.selectedStore===store?' active':''); b.textContent=store;
+    b.onclick=()=>{state.selectedStore=store; if(state.selectedEmployee!=='all' && getEmployee(state.selectedEmployee)?.store!==store && store!=='Todas'){state.selectedEmployee='all';} renderAll();};
+    box.appendChild(b);
+  });
+}
+
+function smartAlerts(){
+  const alerts=[];
+  state.employees.filter(e=>employeeMatchesStoreForWeek(e)).forEach(e=>{
+    const hrs=employeeHoursForWeek(e.id);
+    const limit=Number(e.weeklyLimit||0);
+    if(limit && hrs>limit) alerts.push({type:'danger', text:`⚠️ ${shortName(e.name)} passou do limite semanal: ${fmtHours(hrs)} de ${fmtHours(limit)}.`});
+    if(limit && hrs>0 && hrs<Math.max(8, limit*0.45)) alerts.push({type:'', text:`ℹ️ ${shortName(e.name)} está com poucas horas na semana: ${fmtHours(hrs)}.`});
+  });
+  weekDates(state.startDate).forEach(d=>{
+    const total=allHoursDay(d);
+    if(total===0) alerts.push({type:'', text:`🟡 Nenhuma hora lançada em ${brDateWithDay(d)}.`});
+  });
+  const box=document.getElementById('smartAlerts');
+  if(!box) return;
+  box.innerHTML=alerts.slice(0,4).map(a=>`<div class="alert-card ${a.type}">${a.text}</div>`).join('');
+}
+
+function renderTopCards(){
+  const selectedSingle = state.selectedEmployee !== 'all' && getEmployee(state.selectedEmployee);
+  const cards = selectedSingle ? [
+    ['Funcionário', shortName(getEmployee(state.selectedEmployee).name)],
+    ['Média hora/dia', fmtHours(averageHoursDay(state.selectedEmployee))],
+    ['Horas da semana', fmtHours(employeeHoursForWeek(state.selectedEmployee))],
+    ['Custo da semana', fmtMoney(employeeValueForWeek(state.selectedEmployee))],
+    ['Projeção do mês', fmtMoney(employeeValueForWeek(state.selectedEmployee)*4)]
+  ] : [
+    ['Funcionários', String(state.employees.filter(e=>employeeMatchesStoreForWeek(e)).length)],
+    ['Horas do dia', fmtHours(allHoursDay(state.selectedDay))],
+    ['Horas da semana', fmtHours(allHoursWeek())],
+    ['Custo da semana', fmtMoney(allValueWeek())],
+    ['Projeção do mês', fmtMoney(projectionMonth())]
+  ];
+  document.getElementById('topCards').innerHTML = cards.map(c=>`<div class="card"><div class="label">${c[0]}</div><div class="value">${c[1]}</div></div>`).join('');
+  document.getElementById('weekRangeHero').textContent=`${brDate(state.startDate)} até ${brDate(addDays(state.startDate,periodLength()-1))}`;
+}
+
+function renderEmployeeFilter(){
+  const sel=document.getElementById('employeeFilter');
+  const current=state.selectedEmployee;
+  const options=['<option value="all">Todos os funcionários</option>'].concat(
+    state.employees.filter(e=>employeeMatchesStoreForWeek(e)).map(e=>`<option value="${e.id}">${shortName(e.name)}</option>`)
+  );
+  sel.innerHTML=options.join('');
+  sel.value=current;
+  if(!Array.from(sel.options).find(o=>o.value===current)) sel.value='all';
+  state.selectedEmployee=sel.value;
+  document.getElementById('employeeQuickSummary').textContent=state.selectedEmployee==='all' ? `Todos • dia ${fmtHours(allHoursDay(state.selectedDay))} • semana ${fmtHours(allHoursWeek())} • custo ${fmtMoney(allValueWeek())}` : selectedEmployeeSummary();
+}
+
+function renderDayFilter(){
+  const dates=weekDates(state.startDate);
+  const sel=document.getElementById('dayFilter');
+  sel.innerHTML=dates.map((d)=>`<option value="${d}">${dayNameFromDate(d)} ${brDate(d)}</option>`).join('');
+  if(!dates.includes(state.selectedDay)) state.selectedDay=dates[0];
+  sel.value=state.selectedDay;
+  const chips=document.getElementById('dayChips');
+  chips.innerHTML='';
+  dates.forEach((d)=>{
+    const c=document.createElement('button'); c.className='chip'+(d===state.selectedDay?' active':''); c.textContent=`${dayNameFromDate(d)} ${brDate(d).slice(0,5)}`;
+    c.onclick=()=>{const old=state.selectedDay; if(d!==old && !validateDayBeforeNavigation(old, storeScopeForCurrentDay())) return; state.selectedDay=d; loadEditFromState(); renderAll(false); document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});};
+    chips.appendChild(c);
+  });
+}
+
+function renderScheduleTable(){
+  const table=document.getElementById('scheduleTable');
+  const dates=weekDates(state.startDate);
+  const employees=filteredEmployees().slice().sort((a,b)=>{
+    const sa=employeeSortStartForDay(a.id,state.selectedDay);
+    const sb=employeeSortStartForDay(b.id,state.selectedDay);
+    const ea=employeeSortEndForDay(a.id,state.selectedDay);
+    const eb=employeeSortEndForDay(b.id,state.selectedDay);
+    return (sa-sb) || (ea-eb) || shortName(a.name).localeCompare(shortName(b.name));
+  });
+  let html='<thead><tr><th>Funcionário</th>';
+  html += dates.map((d)=>`<th class="day-head ${d===state.selectedDay?'selected':''}" data-date="${d}">${dayNameFromDate(d)} ${brDate(d).slice(0,5)}</th>`).join('');
+  html+='</tr></thead><tbody>';
+  employees.forEach(emp=>{
+    html += `<tr class="${selectedEmpForEdit()===emp.id?'selected-row':''}"><td data-emp="${emp.id}"><strong>${shortName(emp.name)}</strong><span class="mini">${emp.role} • ${emp.store}</span></td>`;
+    dates.forEach(d=>{
+      const entries=dayEntries(emp.id,d); const hrs=employeeHoursForDay(emp.id,d); const cls=entries.length===0?'folga':'';
+      const content = entries.length===0 ? `<strong>Folga</strong><div>--</div><div class="mini">${emp.store} • ${fmtHours(0)}</div>` : entries.map((x,idx)=>`<div class="split-line" data-entry-index="${idx}" title="Clique para editar este horário"><strong>${x.shift}<span class="split-badge">${x.store}</span></strong><div>${x.start} - ${x.end}</div><div class="mini">${x.store} • ${fmtHours(diffHours(x.start,x.end))}</div>${x.intervalType ? `<div class="interval-row">🟢 ${x.intervalType} • ${x.intervalMinutes||0} min • até ${fmtTimeFromMinutes(entryEndWithIntervalMinutes(x))}</div>` : ''}</div>`).join('') + `<div class="mini"><strong>Total do dia: ${fmtHours(hrs)}</strong></div>`;
+      html += `<td class="${cls}" data-emp="${emp.id}" data-date="${d}">${content}</td>`;
+    });
+    html+='</tr>';
+  });
+  html+='</tbody>';
+  table.innerHTML=html;
+  table.querySelectorAll('th.day-head').forEach(th=>th.onclick=()=>{const old=state.selectedDay; const next=th.dataset.date; if(next!==old && !validateDayBeforeNavigation(old, storeScopeForCurrentDay())) return; state.selectedDay=next; loadEditFromState(); renderAll(false); document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});});
+  table.querySelectorAll('td[data-emp]').forEach(td=>td.onclick=(ev)=>{
+    state.editEmployeeId=td.dataset.emp;
+    if(td.dataset.date) state.selectedDay=td.dataset.date;
+    const line=ev.target.closest('.split-line');
+    state.editingEntryIndex=line ? Number(line.dataset.entryIndex||0) : null;
+    if(state.selectedEmployee!=='all') state.selectedEmployee=td.dataset.emp;
+    loadEditFromState(); renderAll(false); document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});
+  });
+}
+
+
+function lastSavedDaysForEmployee(empId, targetDate, limit=3){
+  ensureSchedules();
+  const empSchedules = state.schedules && state.schedules[empId] ? state.schedules[empId] : {};
+  return Object.keys(empSchedules)
+    .filter(d=>parseDate(d) < parseDate(targetDate))
+    .filter(d=>dayEntries(empId,d).length>0)
+    .sort((a,b)=>parseDate(b)-parseDate(a))
+    .slice(0,limit)
+    .map(d=>{
+      const entries=dayEntries(empId,d);
+      const total=entries.reduce((sum,e)=>sum+diffHours(e.start,e.end),0);
+      const first=entries[0]||{};
+      return {date:d, label:`${brDateWithDay(d)} • ${entries.length} horário(s) • ${fmtHours(total)}${first.store ? ' • '+first.store : ''}`};
+    });
+}
+
+function renderCopyDayOptions(){
+  const sel=document.getElementById('copyDaySource');
+  const info=document.getElementById('copyDayInfo');
+  if(!sel) return;
+  const emp=getEmployee(selectedEmpForEdit());
+  const sources=emp ? lastSavedDaysForEmployee(emp.id,state.selectedDay,3) : [];
+  sel.innerHTML='';
+  const base=document.createElement('option');
+  base.value='';
+  base.textContent=sources.length ? 'Escolha um dia salvo para copiar' : 'Nenhum dia anterior encontrado';
+  sel.appendChild(base);
+  sources.forEach((src,idx)=>{
+    const opt=document.createElement('option');
+    opt.value=src.date;
+    opt.textContent=`${idx+1}º dia anterior: ${src.label}`;
+    sel.appendChild(opt);
+  });
+  if(info) info.textContent=sources.length ? 'Ao selecionar, copia automaticamente para o dia atual' : 'Faça a escala manualmente ou salve dias anteriores';
+}
+
+function copySelectedDayToCurrent(srcDate){
+  if(!srcDate) return;
+  const emp=getEmployee(selectedEmpForEdit());
+  if(!emp) return;
+  const srcEntries=dayEntries(emp.id,srcDate);
+  if(!srcEntries.length){alert('O dia selecionado não possui escala salva para este funcionário.'); renderCopyDayOptions(); return;}
+  const currentEntries=dayEntries(emp.id,state.selectedDay);
+  if(currentEntries.length){
+    const ok=confirm(`O dia atual já tem horário lançado para ${shortName(emp.name)}.\n\nDeseja substituir pela escala de ${brDateWithDay(srcDate)}?`);
+    if(!ok){document.getElementById('copyDaySource').value=''; return;}
+  }
+  const copied=srcEntries.map(e=>JSON.parse(JSON.stringify(e)));
+  setDayData(emp.id,state.selectedDay,{entries:copied});
+  state.editingEntryIndex=0;
+  markWeekDirty(emp.id);
+  saveLocal();
+  renderAll(false);
+  const info=document.getElementById('copyDayInfo');
+  if(info) info.textContent=`Copiado de ${brDateWithDay(srcDate)} para ${brDateWithDay(state.selectedDay)}`;
+}
+
+function employeeHasWeekSchedule(empId){
+  return weekDates(state.startDate).some(d=>dayEntries(empId,d).length>0);
+}
+
+function weekScheduleSummary(empId){
+  const days=weekDates(state.startDate);
+  const filled=days.filter(d=>dayEntries(empId,d).length>0).length;
+  const hours=employeeHoursForWeek(empId);
+  return `${filled} dia(s) • ${fmtHours(hours)}`;
+}
+
+function renderCopyEmployeeOptions(){
+  const source=document.getElementById('copyWeekSource');
+  const target=document.getElementById('copyWeekTarget');
+  const info=document.getElementById('copyEmployeeInfo');
+  if(!source || !target) return;
+  const currentSource=source.value;
+  const currentTarget=target.value || selectedEmpForEdit();
+  const sourceEmployees=state.employees.filter(e=>employeeHasWeekSchedule(e.id));
+  source.innerHTML='<option value="">Funcionário com escala pronta</option>' + sourceEmployees.map(e=>`<option value="${e.id}">${shortName(e.name)} • ${e.store} • ${weekScheduleSummary(e.id)}</option>`).join('');
+  target.innerHTML='<option value="">Funcionário destino</option>' + state.employees.map(e=>`<option value="${e.id}">${shortName(e.name)} • ${e.store}</option>`).join('');
+  if(sourceEmployees.some(e=>e.id===currentSource)) source.value=currentSource;
+  if(state.employees.some(e=>e.id===currentTarget)) target.value=currentTarget;
+  if(info) info.textContent=sourceEmployees.length ? 'Escolha quem já tem escala pronta e para quem deseja repetir.' : 'Ainda não existe escala pronta nesta semana.';
+}
+
+function copyEmployeeWeekSchedule(){
+  const sourceId=document.getElementById('copyWeekSource')?.value;
+  const targetId=document.getElementById('copyWeekTarget')?.value;
+  const info=document.getElementById('copyEmployeeInfo');
+  if(!sourceId || !targetId){alert('Escolha o funcionário com escala pronta e o funcionário destino.'); return;}
+  if(sourceId===targetId){alert('Escolha funcionários diferentes para copiar a escala.'); return;}
+  const sourceEmp=getEmployee(sourceId);
+  const targetEmp=getEmployee(targetId);
+  if(!sourceEmp || !targetEmp) return;
+  const dates=weekDates(state.startDate);
+  const hasSource=dates.some(d=>dayEntries(sourceId,d).length>0);
+  if(!hasSource){alert('O funcionário escolhido como origem ainda não possui escala nesta semana.'); return;}
+  const targetHasAny=dates.some(d=>dayEntries(targetId,d).length>0);
+  if(targetHasAny){
+    const ok=confirm(`${shortName(targetEmp.name)} já possui escala nesta semana.\n\nDeseja substituir pela escala de ${shortName(sourceEmp.name)}?`);
+    if(!ok) return;
+  }else{
+    const ok=confirm(`Deseja copiar a escala de ${shortName(sourceEmp.name)} para ${shortName(targetEmp.name)}?`);
+    if(!ok) return;
+  }
+  dates.forEach(d=>{
+    const copied=dayEntries(sourceId,d).map(e=>JSON.parse(JSON.stringify(e)));
+    setDayData(targetId,d,{entries:copied});
+  });
+  state.editEmployeeId=targetId;
+  if(state.selectedEmployee!=='all') state.selectedEmployee=targetId;
+  state.editingEntryIndex=null;
+  markWeekDirty(targetId);
+  saveLocal();
+  renderAll(false);
+  if(info) info.textContent=`Escala repetida: ${shortName(sourceEmp.name)} → ${shortName(targetEmp.name)}.`;
+}
+
+function renderEditPanel(){
+  const emp=getEmployee(selectedEmpForEdit());
+  const item=getDayData(emp.id,state.selectedDay);
+  document.getElementById('editEmployeeName').textContent=shortName(emp.name);
+  document.getElementById('editDayLabel').textContent=brDateWithDay(state.selectedDay);
+  const entries=dayEntries(emp.id,state.selectedDay);
+  const editIdx=(Number.isInteger(state.editingEntryIndex) && entries[state.editingEntryIndex]) ? state.editingEntryIndex : null;
+  const first=editIdx!==null ? entries[editIdx] : {shift:'Manhã',start:'',end:'',obs:'',store:emp.store||'Loja 1',intervalType:'',intervalMinutes:15};
+  const second={shift:'',start:'',end:'',obs:'',store:emp.store||'Loja 1'};
+  document.getElementById('editShiftType').value=first.shift || 'Folga';
+  const storeSel=document.getElementById('editStore');
+  const storeSel2=document.getElementById('editStore2');
+  const storeOptions=state.stores.filter(st=>st!=='Todas').map(st=>`<option>${st}</option>`).join('');
+  storeSel.innerHTML=storeOptions; storeSel2.innerHTML=storeOptions;
+  storeSel.value=first.store || emp.store || 'Loja 1';
+  storeSel2.value=second.store || emp.store || 'Loja 1';
+  document.getElementById('editObs').value=first.obs||'';
+  document.getElementById('editIntervalType').value=first.intervalType||'';
+  document.getElementById('editIntervalMinutes').value=String(first.intervalMinutes||15);
+  document.getElementById('editObs2').value=second.obs||'';
+  document.getElementById('editShiftType2').value=second.shift||'';
+  fillTimeSelects();
+  document.getElementById('editStart').value=first.start||'';
+  document.getElementById('editEnd').value=first.end||'';
+  document.getElementById('editStart2').value=second.start||'';
+  document.getElementById('editEnd2').value=second.end||'';
+  setTimePickerValue('editStart', first.start||'00:00');
+  setTimePickerValue('editEnd', first.end||'00:00');
+  setTimePickerValue('editStart2', second.start||'00:00');
+  setTimePickerValue('editEnd2', second.end||'00:00');
+  updateEditNumbers();
+  const empWeek=employeeHoursForWeek(emp.id);
+  const empValue=employeeValueForWeek(emp.id);
+  const lojas=entries.length ? [...new Set(entries.map(x=>x.store))].join(' / ') : 'Folga';
+  document.getElementById('editSummaryStrip').innerHTML = [
+    ['Horas do dia', fmtHours(employeeHoursForDay(emp.id,state.selectedDay))],
+    ['Horas da semana', fmtHours(empWeek)],
+    ['Valor da semana', fmtMoney(empValue)],
+    ['Média por dia', fmtHours(averageHoursDay(emp.id))],
+    ['Lojas no dia', lojas], ['Horários lançados', entries.length ? entries.map(x=>`${x.start}-${x.end} ${x.store}${x.intervalType ? ' • '+x.intervalType+' '+(x.intervalMinutes||0)+' min' : ''}`).join(' | ') : 'Nenhum']
+  ].map(a=>`<div class="summary-box"><h4>${a[0]}</h4><div class="num">${a[1]}</div></div>`).join('');
+  renderCopyDayOptions();
+  renderCopyEmployeeOptions();
+  const delBtn=document.getElementById('btnDeleteSchedule');
+  if(delBtn){
+    if(editIdx!==null){
+      delBtn.style.display='inline-flex';
+      delBtn.textContent=`🗑️ Excluir escala selecionada (${first.start||'--'}-${first.end||'--'})`;
+    }else{
+      delBtn.style.display='none';
+      delBtn.textContent='🗑️ Excluir escala selecionada';
+    }
+  }
+}
+
+
+function timePartsFromValue(value){
+  const norm=normalizeTimeValue(value) || '00:00';
+  const [h,m]=norm.split(':').map(Number);
+  const period=h>=12 ? 'PM' : 'AM';
+  let hour12=h%12; if(hour12===0) hour12=12;
+  return {hour:String(hour12).padStart(2,'0'), minute:String(m).padStart(2,'0'), period, value:norm};
+}
+function valueFromTimeParts(hour, minute, period){
+  let h=Number(hour), m=Number(minute);
+  if(!Number.isFinite(h)||h<1||h>12) h=12;
+  if(!Number.isFinite(m)||m<0||m>59) m=0;
+  if(period==='AM') { if(h===12) h=0; }
+  else { if(h!==12) h+=12; }
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+function buildTimePicker(inputId){
+  const box=document.getElementById(inputId+'Picker');
+  if(!box || box.dataset.ready==='1') return;
+  const hours=Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0'));
+  const minutes=Array.from({length:60},(_,i)=>String(i).padStart(2,'0'));
+  box.innerHTML = '<select id="'+inputId+'Hour" aria-label="Hora">'+hours.map(h=>'<option value="'+h+'">'+h+'</option>').join('')+'</select>'+
+    '<select id="'+inputId+'Minute" aria-label="Minuto">'+minutes.map(m=>'<option value="'+m+'">'+m+'</option>').join('')+'</select>'+
+    '<select id="'+inputId+'Period" aria-label="AM ou PM"><option value="AM">AM</option><option value="PM">PM</option></select>'+
+    '<div class="time-label">Hora • Minuto • AM/PM</div>';
+  box.dataset.ready='1';
+  ['Hour','Minute','Period'].forEach(part=>{
+    const el=document.getElementById(inputId+part);
+    if(el) el.onchange=()=>{
+      updateHiddenFromPicker(inputId);
+      if(inputId==='storeOpenTime' || inputId==='storeCloseTime'){
+        updateStoreOpenDuration();
+        const loja=document.getElementById('storeHoursSelect')?.value || 'Loja 1';
+        updateStoreHoursStatus(loja);
+      }else{
+        updateShiftByTime();
+        updateEditNumbers();
+      }
+    };
+  });
+}
+function setTimePickerValue(inputId,value){
+  buildTimePicker(inputId);
+  const parts=timePartsFromValue(value);
+  const h=document.getElementById(inputId+'Hour'), m=document.getElementById(inputId+'Minute'), p=document.getElementById(inputId+'Period');
+  if(h) h.value=parts.hour;
+  if(m) m.value=parts.minute;
+  if(p) p.value=parts.period;
+  const input=document.getElementById(inputId); if(input) input.value=parts.value;
+}
+function updateHiddenFromPicker(inputId){
+  const h=document.getElementById(inputId+'Hour'), m=document.getElementById(inputId+'Minute'), p=document.getElementById(inputId+'Period');
+  const input=document.getElementById(inputId);
+  if(!h||!m||!p||!input) return '';
+  input.value=valueFromTimeParts(h.value,m.value,p.value);
+  return input.value;
+}
+function syncAllTimeHidden(){
+  ['editStart','editEnd','editStart2','editEnd2'].forEach(updateHiddenFromPicker);
+}
+function detectShiftByStart(start){
+  const min=minutesFromTime(start);
+  if(min===null) return 'Personalizado';
+  const h=Math.floor(min/60);
+  if(h>=18 || h<5) return 'Noite';
+  if(h>=12) return 'Tarde';
+  return 'Manhã';
+}
+function updateShiftByTime(){
+  syncAllTimeHidden();
+  const shift=document.getElementById('editShiftType');
+  if(shift && shift.value!=='Folga') shift.value=detectShiftByStart(document.getElementById('editStart').value);
+  const shift2=document.getElementById('editShiftType2');
+  if(shift2 && shift2.value) shift2.value=detectShiftByStart(document.getElementById('editStart2').value);
+}
+
+function fillTimeSelects(){
+  ['editStart','editEnd','editStart2','editEnd2','storeOpenTime','storeCloseTime'].forEach(id=>{
+    buildTimePicker(id);
+    const el=document.getElementById(id);
+    if(el && !el.dataset.filled){
+      el.dataset.filled='1';
+      el.title='Selecione hora, minuto e AM/PM.';
+    }
+  });
+  renderTimeShortcuts('startShortcuts','editStart');
+  renderTimeShortcuts('endShortcuts','editEnd');
+  renderTimeShortcuts('startShortcuts2','editStart2');
+  renderTimeShortcuts('endShortcuts2','editEnd2');
+}
+function renderTimeShortcuts(boxId,inputId){
+  const box=document.getElementById(boxId); box.innerHTML='';
+  ['00:00','06:00','07:00','08:00','11:30','12:00','12:15','12:30','12:45','13:00','18:00','18:30','22:00','23:00'].forEach(t=>{const b=document.createElement('button'); b.textContent=t; b.onclick=()=>{setTimePickerValue(inputId,t); updateShiftByTime(); updateEditNumbers();}; box.appendChild(b);});
+}
+function debounce(fn,ms=160){let t; return function(...args){clearTimeout(t); t=setTimeout(()=>fn.apply(this,args),ms);};}
+const updateEditNumbersDebounced = debounce(()=>updateEditNumbers(),120);
+
+function updateEditNumbers(){
+  syncAllTimeHidden();
+  const emp=getEmployee(selectedEmpForEdit());
+  const hrs1=diffHours(document.getElementById('editStart').value, document.getElementById('editEnd').value);
+  const useSecond=!!document.getElementById('editShiftType2').value;
+  const hrs2=useSecond ? diffHours(document.getElementById('editStart2').value, document.getElementById('editEnd2').value) : 0;
+  const total=hrs1+hrs2;
+  document.getElementById('editHours').textContent=fmtHours(total);
+  document.getElementById('editHours2').textContent=fmtHours(hrs2);
+  document.getElementById('editDayCost').textContent=`${fmtHours(total)} • ${fmtMoney(total*emp.hourly)}`;
+}
+
+function resetEditFormForNextStore(){
+  const emp=getEmployee(selectedEmpForEdit());
+  document.getElementById('editShiftType').value='Manhã';
+  document.getElementById('editStart').value='';
+  document.getElementById('editEnd').value='';
+  document.getElementById('editObs').value='';
+  document.getElementById('editIntervalType').value='';
+  document.getElementById('editIntervalMinutes').value='15';
+  document.getElementById('editStore').value=emp?.store || 'Loja 1';
+  if(document.getElementById('editShiftType2')) document.getElementById('editShiftType2').value='';
+  if(document.getElementById('editStart2')) document.getElementById('editStart2').value='';
+  if(document.getElementById('editEnd2')) document.getElementById('editEnd2').value='';
+  if(document.getElementById('editObs2')) document.getElementById('editObs2').value='';
+  setTimePickerValue('editStart','00:00'); setTimePickerValue('editEnd','00:00'); setTimePickerValue('editStart2','00:00'); setTimePickerValue('editEnd2','00:00');
+  updateEditNumbers();
+}
+function loadEditFromState(){renderEditPanel();}
+function applyShiftPreset(){
+  const type=document.getElementById('editShiftType').value;
+  const preset=SHIFT_PRESETS[type] || {start:'',end:''};
+  if(type!=='Personalizado'){
+    document.getElementById('editStart').value=preset.start;
+    document.getElementById('editEnd').value=preset.end;
+    setTimePickerValue('editStart', preset.start||'00:00');
+    setTimePickerValue('editEnd', preset.end||'00:00');
+  }
+  updateEditNumbers();
+}
+function applyShiftPreset2(){
+  const type=document.getElementById('editShiftType2').value;
+  const preset=SHIFT_PRESETS[type] || {start:'',end:''};
+  if(!type){document.getElementById('editStart2').value='';document.getElementById('editEnd2').value=''; setTimePickerValue('editStart2','00:00'); setTimePickerValue('editEnd2','00:00');}
+  else if(type!=='Personalizado'){
+    document.getElementById('editStart2').value=preset.start;
+    document.getElementById('editEnd2').value=preset.end;
+    setTimePickerValue('editStart2', preset.start||'00:00');
+    setTimePickerValue('editEnd2', preset.end||'00:00');
+  }
+  updateEditNumbers();
+}
+
+function deleteSelectedSchedule(){
+  const empId=selectedEmpForEdit();
+  const emp=getEmployee(empId);
+  const entries=dayEntries(empId,state.selectedDay).slice();
+  const idx=(Number.isInteger(state.editingEntryIndex) && entries[state.editingEntryIndex]) ? state.editingEntryIndex : null;
+  if(idx===null){
+    alert('Clique primeiro no horário/escala que deseja excluir no painel.');
+    return false;
+  }
+  const item=entries[idx];
+  const ok=confirm(`Tem certeza que deseja excluir esta escala?\n\n${shortName(emp.name)}\n${brDateWithDay(state.selectedDay)}\n${item.shift} • ${item.store}\n${item.start} até ${item.end}`);
+  if(!ok) return false;
+  entries.splice(idx,1);
+  setDayData(empId,state.selectedDay,{entries});
+  state.editingEntryIndex=null;
+  markWeekDirty(empId);
+  saveLocal();
+  renderAll(false);
+  const msg=document.getElementById('savedMsg');
+  if(msg){
+    msg.style.display='block';
+    msg.textContent='Escala excluída com sucesso. Totais, grade e relatórios foram atualizados.';
+    setTimeout(()=>msg.style.display='none',2600);
+  }
+  document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});
+  return true;
+}
+
+function applyDay(){
+  syncAllTimeHidden();
+  updateShiftByTime();
+  const empId=selectedEmpForEdit();
+  const emp=getEmployee(empId);
+  const type=document.getElementById('editShiftType').value;
+  const start=type==='Folga'?'':normalizeTimeInput('editStart');
+  const end=type==='Folga'?'':normalizeTimeInput('editEnd');
+  const obs=document.getElementById('editObs').value.trim();
+  const intervalType=document.getElementById('editIntervalType').value;
+  const intervalMinutes=intervalType ? Number(document.getElementById('editIntervalMinutes').value || 0) : 0;
+  const store=document.getElementById('editStore').value || emp.store || 'Loja 1';
+  let entries=dayEntries(empId,state.selectedDay).slice();
+
+  if(type==='Folga'){
+    if(!confirm('Aplicar folga neste dia? Isso vai apagar os horários já lançados para este funcionário neste dia.')) return false;
+    entries=[];
+  }else{
+    if(!start || !end){alert('Escolha o horário de início e fim.'); return false;}
+    const novo={shift:type,start:normalizeTimeValue(start),end:normalizeTimeValue(end),obs,store,intervalType,intervalMinutes};
+    const editIdx=(Number.isInteger(state.editingEntryIndex) && entries[state.editingEntryIndex]) ? state.editingEntryIndex : null;
+    const checkEntries=editIdx!==null ? entries.filter((_,i)=>i!==editIdx).concat([novo]) : entries.concat([novo]);
+    const overlap=findOverlap(checkEntries);
+    if(overlap){
+      alert(
+        `AVISO DE SOBREPOSIÇÃO DE HORÁRIO
+
+` +
+        `${emp.name} possui horários se cruzando no mesmo dia.
+
+` +
+        `1º horário: ${overlap[0].start} até ${overlap[0].end} — ${overlap[0].store}
+` +
+        `2º horário: ${overlap[1].start} até ${overlap[1].end} — ${overlap[1].store}
+
+` +
+        `Este horário NÃO foi adicionado. Ajuste o horário antes de continuar.`
+      );
+      document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});
+      return false;
+    }
+    const intervalBlock=findIntervalBlock(checkEntries);
+    if(intervalBlock){
+      alert(`FUNCIONÁRIO EM INTERVALO NESTE HORÁRIO\n\n${emp.name} está em intervalo após o horário ${intervalBlock.first.start} até ${intervalBlock.first.end}.\nIntervalo: ${intervalBlock.first.intervalType||'Intervalo'} • ${intervalBlock.first.intervalMinutes||0} minutos.\n\nDisponível somente a partir de ${intervalBlock.available}.`);
+      document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});
+      return false;
+    }
+    if(editIdx!==null) entries[editIdx]=novo;
+    else entries.push(novo);
+  }
+
+  const previous=JSON.parse(JSON.stringify(getDayData(empId,state.selectedDay)));
+  setDayData(empId,state.selectedDay,{entries});
+
+  const totalSemana=employeeHoursForWeek(empId);
+  const limite=Number(emp.weeklyLimit||0);
+  if(limite>0 && totalSemana>limite){
+    const excesso=totalSemana-limite;
+    const aceitar=confirm(
+      `AVISO DE LIMITE SEMANAL
+
+` +
+      `${emp.name} ultrapassou o limite de horas.
+` +
+      `Limite: ${fmtHours(limite)}
+` +
+      `Total previsto: ${fmtHours(totalSemana)}
+` +
+      `Excesso: ${fmtHours(excesso)}
+
+` +
+      `Deseja ACEITAR esta alteração?
+
+` +
+      `OK = aceitar e continuar
+Cancelar = recusar e voltar ao turno anterior`
+    );
+    if(!aceitar){
+      setDayData(empId,state.selectedDay,previous);
+      alert('Alteração recusada. O turno anterior foi mantido.');
+      renderAll(false);
+      document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});
+      return false;
+    }
+  }
+
+  markWeekDirty(empId);
+  renderAll(false);
+  state.editingEntryIndex=null;
+  resetEditFormForNextStore();
+  const msg=document.getElementById('savedMsg');
+  if(msg){
+    msg.style.display='block';
+    msg.textContent='Horário aplicado e salvo automaticamente. Você pode lançar outro horário/loja no mesmo dia ou avançar para o próximo dia.';
+    setTimeout(()=>msg.style.display='none',2600);
+  }
+  document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});
+  return true;
+}
+function nextDay(){
+  const dates=weekDates(state.startDate); const idx=dates.indexOf(state.selectedDay);
+  if(idx<dates.length-1){ state.selectedDay=dates[idx+1]; applyDay(); }
+}
+function saveWeek(){
+  for(const d of weekDates(state.startDate)){
+    if(!validateDayBeforeNavigation(d, state.selectedStore || 'Todas')) return;
+  }
+  const empId=state.dirtyEmployeeId || selectedEmpForEdit();
+  if(empId && !validateWeekNoOverlap(empId)) return;
+  clearWeekDirty();
+  const msg=document.getElementById('savedMsg');
+  msg.style.display='block';
+  msg.textContent='Semana confirmada com sucesso. As alterações já foram salvas automaticamente. Escolha outro funcionário para continuar.';
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>msg.style.display='none',2600);
+}
+function renderEmployeeConfig(){
+  const sel=document.getElementById('cfgEmployee');
+  sel.innerHTML=state.employees.map(e=>`<option value="${e.id}">${shortName(e.name)}</option>`).join('');
+  if(!getEmployee(state.configEmployee)) state.configEmployee=state.employees[0]?.id||'';
+  sel.value=state.configEmployee;
+  const emp=getEmployee(state.configEmployee); if(!emp) return;
+  document.getElementById('cfgName').value=emp.name;
+  document.getElementById('cfgRole').value=emp.role;
+  document.getElementById('cfgStore').innerHTML=state.stores.filter(s=>s!=='Todas').map(s=>`<option>${s}</option>`).join('');
+  document.getElementById('cfgStore').value=emp.store;
+  document.getElementById('cfgRate').value=emp.hourly;
+  document.getElementById('cfgLimit').value=emp.weeklyLimit;
+  document.getElementById('cfgStatus').value=emp.status;
+  document.getElementById('cfgDept').value=emp.dept;
+  document.getElementById('cfgObs').value=emp.obs||'';
+}
+function saveEmployee(){
+  const emp=getEmployee(state.configEmployee); if(!emp) return;
+  emp.name=document.getElementById('cfgName').value.trim()||emp.name;
+  emp.role=document.getElementById('cfgRole').value.trim()||emp.role;
+  emp.store=document.getElementById('cfgStore').value;
+  emp.hourly=Number(document.getElementById('cfgRate').value)||0;
+  emp.weeklyLimit=Number(document.getElementById('cfgLimit').value)||0;
+  emp.status=document.getElementById('cfgStatus').value;
+  emp.dept=document.getElementById('cfgDept').value.trim();
+  emp.obs=document.getElementById('cfgObs').value.trim();
+  saveLocal(); renderAll(false);
+}
+function newEmployee(){
+  const id='e'+Math.random().toString(36).slice(2,7);
+  state.employees.push({id,name:'Novo Funcionário',role:'Cargo',dept:'Geral',store:'Loja 1',status:'Ativo',hourly:18,weeklyLimit:44,obs:''});
+  state.schedules[id]={}; state.configEmployee=id; state.editEmployeeId=id; ensureSchedules(); saveLocal(); renderAll(false);
+}
+function deleteEmployee(){
+  if(state.employees.length<=1) return;
+  state.employees=state.employees.filter(e=>e.id!==state.configEmployee);
+  delete state.schedules[state.configEmployee];
+  state.configEmployee=state.employees[0].id; state.editEmployeeId=state.configEmployee; state.selectedEmployee='all'; saveLocal(); renderAll(false);
+}
+
+function periodHasScheduleData(start,len=periodLength()){
+  const dates=datesForPeriod(start,len);
+  return state.employees.some(emp=>{
+    return dates.some(d=>{
+      const raw=state.schedules && state.schedules[emp.id] ? state.schedules[emp.id][d] : null;
+      return normalizeEntries(raw, emp).length>0;
+    });
+  });
+}
+function lastSavedScheduleSources(limit=3){
+  const len=periodLength();
+  const result=[];
+  let cursor=addDays(state.startDate, -len);
+  for(let i=0;i<80 && result.length<limit;i++){
+    if(periodHasScheduleData(cursor,len)){
+      result.push({start:cursor,end:addDays(cursor,len-1),label:`${brDate(cursor)} até ${brDate(addDays(cursor,len-1))}`});
+    }
+    cursor=addDays(cursor,-len);
+  }
+  return result;
+}
+
+function renderCalendar(){
+  const dateEl=document.getElementById('calendarDate');
+  const box=document.getElementById('calendarWeekBox');
+  const periodEl=document.getElementById('periodDays');
+  const sourceSelect=document.getElementById('repeatSource');
+  const sourceBox=document.getElementById('repeatSourceBox');
+  if(dateEl) dateEl.value=state.startDate;
+  if(periodEl) periodEl.value=String(periodLength());
+  if(box) box.textContent=`${brDate(state.startDate)} até ${brDate(addDays(state.startDate,periodLength()-1))}`;
+
+  const sources=lastSavedScheduleSources(3);
+  if(sourceSelect){
+    const previous=state.repeatSourceStart;
+    sourceSelect.innerHTML='';
+    if(sources.length===0){
+      const opt=document.createElement('option');
+      opt.value='';
+      opt.textContent='Nenhuma escala salva encontrada';
+      sourceSelect.appendChild(opt);
+      state.repeatSourceStart='';
+    }else{
+      sources.forEach((src,idx)=>{
+        const opt=document.createElement('option');
+        opt.value=src.start;
+        opt.textContent=`${idx+1}ª anterior: ${src.label}`;
+        sourceSelect.appendChild(opt);
+      });
+      state.repeatSourceStart = sources.some(x=>x.start===previous) ? previous : sources[0].start;
+      sourceSelect.value=state.repeatSourceStart;
+    }
+  }
+  if(sourceBox){
+    const src=sources.find(x=>x.start===state.repeatSourceStart);
+    sourceBox.textContent=src ? src.label : '--';
+  }
+}
+function openWeek(){
+  const newStart=document.getElementById('calendarDate')?.value||state.startDate;
+  const newPeriod=Number(document.getElementById('periodDays')?.value||state.periodDays||7);
+  state.startDate=newStart;
+  state.periodDays=[7,14,21].includes(newPeriod) ? newPeriod : 7;
+  state.selectedDay=state.startDate;
+  state.editingEntryIndex=null;
+  ensureSchedules();
+  clearPeriodSchedule(state.startDate);
+  saveLocal();
+  renderAll(false);
+  document.getElementById('sec-escalas').scrollIntoView({behavior:'smooth'});
+}
+function repeatScheduleFromPast(){
+  const selected=document.getElementById('repeatSource')?.value || state.repeatSourceStart || '';
+  if(!selected){ alert('Nenhuma escala salva foi encontrada para copiar. Crie uma escala manualmente ou escolha outro período.'); return; }
+  state.repeatSourceStart=selected;
+  const len=periodLength();
+  const srcStart=selected;
+  const dstDates=weekDates(state.startDate);
+  const srcDates=datesForPeriod(srcStart,len);
+  if(!periodHasScheduleData(srcStart,len)){ alert('A escala escolhida não possui horários salvos.'); return; }
+  if(!confirm(`Repetir escala de ${brDate(srcStart)} até ${brDate(addDays(srcStart,len-1))} para ${brDate(state.startDate)} até ${brDate(addDays(state.startDate,len-1))}?\n\nIsso substituirá os horários do período atual.`)) return;
+  ensureSchedules();
+  state.employees.forEach(e=>{
+    if(!state.schedules[e.id]) state.schedules[e.id]={};
+    dstDates.forEach((d,i)=>{
+      const src=state.schedules[e.id]?.[srcDates[i]];
+      state.schedules[e.id][d]=src ? JSON.parse(JSON.stringify(src)) : {shift:'Folga',start:'',end:'',obs:'',store:e.store||'Loja 1',entries:[]};
+    });
+  });
+  saveLocal();
+  renderAll(false);
+  alert('Escala repetida com sucesso. Confira e salve a semana.');
+}
+
+
+function renderFinance(){
+  const id=selectedEmpForEdit();
+  const boxes=[
+    ['Horas do dia', fmtHours(allHoursDay(state.selectedDay))],
+    ['Valor do dia', fmtMoney(state.employees.filter(e=>employeeMatchesStoreForWeek(e)).reduce((s,e)=>s+employeeValueForDay(e.id,state.selectedDay),0))],
+    ['Horas da semana', fmtHours(allHoursWeek())],
+    ['Valor da semana', fmtMoney(allValueWeek())],
+    ['Dias trabalhados (selecionado)', String(weekDates(state.startDate).filter(d=>employeeHoursForDay(id,d)>0).length)],
+    ['Valor do funcionário na semana', fmtMoney(employeeValueForWeek(id))]
+  ];
+  document.getElementById('financeCards').innerHTML=boxes.map(a=>`<div class="summary-box"><h4>${a[0]}</h4><div class="num">${a[1]}</div></div>`).join('');
+}
+
+function renderLegend(id){
+  const box=document.getElementById(id); box.innerHTML='';
+  state.employees.filter(e=>employeeMatchesStoreForWeek(e)).forEach((e,i)=>box.innerHTML+=`<span><i class="dot" style="background:${COLORS[i%COLORS.length]}"></i>${e.name.split(' ')[0]}</span>`);
+}
+function svgLineChart(svgId, labels, series){
+  const isMoney = svgId.toLowerCase().includes('value');
+
+  const svg=document.getElementById(svgId); svg.innerHTML='';
+  const W=svg.clientWidth||520,H=260,p=40; const max=Math.max(1,...series.flatMap(s=>s.values))*1.12;
+  const innerW=W-p*2, innerH=H-p*2;
+  const ns='http://www.w3.org/2000/svg';
+  for(let i=0;i<4;i++){
+    const y=p + innerH*(i/3);
+    let line=document.createElementNS(ns,'line'); line.setAttribute('x1',p); line.setAttribute('x2',W-p); line.setAttribute('y1',y); line.setAttribute('y2',y); line.setAttribute('stroke','rgba(20,54,111,.18)'); svg.appendChild(line);
+  }
+  labels.forEach((lab,i)=>{
+    const x=p + innerW*(i/(labels.length-1||1));
+    let t=document.createElementNS(ns,'text'); t.setAttribute('x',x); t.setAttribute('y',H-10); t.setAttribute('text-anchor','middle'); t.setAttribute('fill','#14366f'); t.setAttribute('font-size','13'); t.setAttribute('font-weight','800'); t.textContent=lab; svg.appendChild(t);
+  });
+  series.forEach(s=>{
+    const pts=s.values.map((v,i)=>{
+      const x=p + innerW*(i/(labels.length-1||1));
+      const y=H-p - (v/max)*innerH;
+      return [x,y];
+    });
+    let poly=document.createElementNS(ns,'polyline'); poly.setAttribute('fill','none'); poly.setAttribute('stroke',s.color); poly.setAttribute('stroke-width','3'); poly.setAttribute('points',pts.map(p=>p.join(',')).join(' ')); svg.appendChild(poly);
+    pts.forEach(([x,y],idx)=>{
+      let c=document.createElementNS(ns,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',4); c.setAttribute('fill',s.color); svg.appendChild(c);
+      let txt=document.createElementNS(ns,'text');
+      txt.setAttribute('x',x); txt.setAttribute('y',y-10); txt.setAttribute('text-anchor','middle');
+      txt.setAttribute('fill',s.color); txt.setAttribute('font-size','11'); txt.setAttribute('font-weight','800');
+      const val=s.values[idx]||0;
+      txt.textContent = isMoney ? ('R$ '+Math.round(val)) : (Number(val).toFixed(1).replace('.',',')+'h');
+      svg.appendChild(txt);
+    });
+  });
+}
+
+function renderChartSide(sideId, title, employees, mode){
+  const box=document.getElementById(sideId);
+  if(!box) return;
+  let html=`<div class="chart-side-title">${title}</div>`;
+  employees.forEach((e,i)=>{
+    const color=COLORS[i%COLORS.length];
+    let values='';
+    if(mode==='hours-metrics'){
+      values=`Dia: ${fmtHours(employeeHoursForDay(e.id,state.selectedDay))}<br>Semana: ${fmtHours(employeeHoursForWeek(e.id))}<br>Mês: ${fmtHours(employeeHoursForWeek(e.id)*4)}`;
+    }else if(mode==='values-metrics'){
+      values=`Dia: ${fmtMoney(employeeValueForDay(e.id,state.selectedDay))}<br>Semana: ${fmtMoney(employeeValueForWeek(e.id))}<br>Mês: ${fmtMoney(employeeValueForWeek(e.id)*4)}`;
+    }else if(mode==='hours-daily'){
+      const dates=weekDates(state.startDate);
+      const worked=dates.filter(d=>employeeHoursForDay(e.id,d)>0).length;
+      values=`Total: ${fmtHours(employeeHoursForWeek(e.id))}<br>Dias: ${worked}<br>Média: ${fmtHours(worked?employeeHoursForWeek(e.id)/worked:0)}`;
+    }else if(mode==='values-daily'){
+      values=`Total: ${fmtMoney(employeeValueForWeek(e.id))}<br>Dia selecionado: ${fmtMoney(employeeValueForDay(e.id,state.selectedDay))}<br>Projeção: ${fmtMoney(employeeValueForWeek(e.id)*4)}`;
+    }
+    html+=`<div class="chart-side-item"><span class="chart-side-dot" style="background:${color}"></span><div><div class="chart-side-name">${shortName(e.name)}</div><div class="chart-side-values">${values}</div></div></div>`;
+  });
+  box.innerHTML=html;
+}
+
+function applyChartSummaryVisibility(){
+  const checked = !!document.getElementById('toggleChartSummary')?.checked;
+  document.querySelectorAll('#sec-resumo .chart-side').forEach(box=>box.classList.toggle('hidden', !checked));
+  document.querySelectorAll('#sec-resumo .chart-layout').forEach(layout=>layout.classList.toggle('no-summary', !checked));
+}
+
+function chartSideReportHtml(title, employees, mode){
+  let html=`<div class="chart-side-print"><h4>${title}</h4>`;
+  employees.forEach((e,i)=>{
+    const color=COLORS[i%COLORS.length];
+    let values='';
+    if(mode==='hours-metrics') values=`Dia: ${fmtHours(employeeHoursForDay(e.id,state.selectedDay))} | Semana: ${fmtHours(employeeHoursForWeek(e.id))} | Mês: ${fmtHours(employeeHoursForWeek(e.id)*4)}`;
+    if(mode==='values-metrics') values=`Dia: ${fmtMoney(employeeValueForDay(e.id,state.selectedDay))} | Semana: ${fmtMoney(employeeValueForWeek(e.id))} | Mês: ${fmtMoney(employeeValueForWeek(e.id)*4)}`;
+    if(mode==='hours-daily'){
+      const dates=weekDates(state.startDate), worked=dates.filter(d=>employeeHoursForDay(e.id,d)>0).length;
+      values=`Total semana: ${fmtHours(employeeHoursForWeek(e.id))} | Dias: ${worked} | Média: ${fmtHours(worked?employeeHoursForWeek(e.id)/worked:0)}`;
+    }
+    if(mode==='values-daily') values=`Total semana: ${fmtMoney(employeeValueForWeek(e.id))} | Dia selecionado: ${fmtMoney(employeeValueForDay(e.id,state.selectedDay))} | Projeção: ${fmtMoney(employeeValueForWeek(e.id)*4)}`;
+    html+=`<div class="chart-side-row"><span style="background:${color}"></span><strong>${shortName(e.name)}</strong><em>${values}</em></div>`;
+  });
+  return html+'</div>';
+}
+
+function renderCharts(){
+  const employees=state.employees.filter(e=>employeeMatchesStoreForWeek(e));
+  renderLegend('legendHours'); renderLegend('legendValues');
+  const metricsHours = employees.map((e,i)=>({name:e.name,color:COLORS[i%COLORS.length],values:[employeeHoursForDay(e.id,state.selectedDay), employeeHoursForWeek(e.id), employeeHoursForWeek(e.id)*4]}));
+  const metricsValues = employees.map((e,i)=>({name:e.name,color:COLORS[i%COLORS.length],values:[employeeValueForDay(e.id,state.selectedDay), employeeValueForWeek(e.id), employeeValueForWeek(e.id)*4]}));
+  svgLineChart('chartHoursMetrics',['Dia','Semana','Mês'],metricsHours);
+  svgLineChart('chartValuesMetrics',['Dia','Semana','Mês'],metricsValues);
+  const dates=weekDates(state.startDate);
+  const dailyHours = employees.map((e,i)=>({name:e.name,color:COLORS[i%COLORS.length],values:dates.map(d=>employeeHoursForDay(e.id,d))}));
+  const dailyValues = employees.map((e,i)=>({name:e.name,color:COLORS[i%COLORS.length],values:dates.map(d=>employeeValueForDay(e.id,d))}));
+  svgLineChart('chartHoursDaily',dates.map((d,i)=>dayName(i)),dailyHours);
+  svgLineChart('chartValuesDaily',dates.map((d,i)=>dayName(i)),dailyValues);
+  renderChartSide('sideHoursMetrics','Valores exatos — horas', employees, 'hours-metrics');
+  renderChartSide('sideValuesMetrics','Valores exatos — R$', employees, 'values-metrics');
+  renderChartSide('sideHoursDaily','Resumo semanal — horas', employees, 'hours-daily');
+  renderChartSide('sideValuesDaily','Resumo semanal — R$', employees, 'values-daily');
+  applyChartSummaryVisibility();
+}
+
+
+
+
+function printableLegendHtml(){
+  const employees=state.employees.filter(e=>employeeMatchesStoreForWeek(e));
+  const items=employees.map((e,i)=>`<span class="legend-item-print"><span class="legend-dot-print" style="background:${COLORS[i%COLORS.length]}"></span>${e.name}</span>`).join('');
+  return `<div class="box"><strong>Legenda dos funcionários:</strong><div class="legend-print">${items}</div></div>`;
+}
+
+function svgMarkup(id){
+  const el=document.getElementById(id);
+  return el ? el.outerHTML : '';
+}
+function openChartsReport(){
+  if(!hasReportDataForPeriod(state.startDate, addDays(state.startDate,periodLength()-1), state.selectedEmployee)){showNoReportAlert(); return;}
+  const period=`${brDate(state.startDate)} até ${brDate(addDays(state.startDate,periodLength()-1))}`;
+  const store=state.selectedStore;
+  const empLabel=state.selectedEmployee==='all' ? 'Todos os funcionários' : (shortName(getEmployee(state.selectedEmployee)?.name) || 'Funcionário');
+  const summary = `
+    <div class='box'>
+      Loja: ${store} • Funcionário: ${empLabel} • Período: ${period}<br>
+      Horas do dia: ${fmtHours(allHoursDay(state.selectedDay))} • Horas da semana: ${fmtHours(allHoursWeek())} • Projeção do mês: ${fmtMoney(projectionMonth())}<br>
+      Custo da semana: ${fmtMoney(allValueWeek())}
+    </div>`;
+  const legend = printableLegendHtml();
+  const html = `
+    <h1>BLUE SKY SOLUTIONS — Report with charts</h1>
+    <h2>Período: ${period}</h2>
+    ${summary}
+    ${legend}
+    <h3>Comparativo de horas — dia, semana e mês</h3>
+    ${svgMarkup('chartHoursMetrics')}
+    ${chartSideReportHtml('Valores exatos — horas', state.employees.filter(e=>employeeMatchesStoreForWeek(e)), 'hours-metrics')}
+    <h3>Comparativo de valores — dia, semana e mês</h3>
+    ${svgMarkup('chartValuesMetrics')}
+    ${chartSideReportHtml('Valores exatos — R$', state.employees.filter(e=>employeeMatchesStoreForWeek(e)), 'values-metrics')}
+    <h3>Comparativo de horas por dia</h3>
+    ${svgMarkup('chartHoursDaily')}
+    ${chartSideReportHtml('Resumo semanal — horas', state.employees.filter(e=>employeeMatchesStoreForWeek(e)), 'hours-daily')}
+    <h3>Comparativo de valores por dia</h3>
+    ${svgMarkup('chartValuesDaily')}
+    ${chartSideReportHtml('Resumo semanal — R$', state.employees.filter(e=>employeeMatchesStoreForWeek(e)), 'values-daily')}
+  `;
+  openPrintableWindow('Relatório com gráficos', html, `<style>svg{max-width:100%;height:auto;display:block;margin:8px 0 24px;background:#fff;border:2px solid #2f6fff;border-radius:14px;box-shadow:0 0 14px rgba(47,111,255,.22)}.legend-print{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.legend-item-print{display:flex;align-items:center;gap:8px;font-weight:700;color:#173e7b}.legend-dot-print{width:12px;height:12px;border-radius:50%;display:inline-block}.chart-side-print{border:1px solid #b9cdf5;border-radius:12px;padding:10px;margin:0 0 18px;background:#f8fbff}.chart-side-print h4{margin:0 0 8px;color:#123d7c}.chart-side-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e0eaff;padding:6px 0;font-size:12px}.chart-side-row:last-child{border-bottom:none}.chart-side-row span{width:11px;height:11px;border-radius:50%;display:inline-block}.chart-side-row strong{min-width:110px;color:#123d7c}.chart-side-row em{font-style:normal;color:#123d7c}</style>`);
+}
+
+function renderReports(){
+  document.getElementById('repStart').value=state.startDate;
+  document.getElementById('repEnd').value=addDays(state.startDate,periodLength()-1);
+  const rep=document.getElementById('repEmployee');
+  rep.innerHTML='<option value="all">Todos os funcionários</option>'+state.employees.map(e=>`<option value="${e.id}">${shortName(e.name)}</option>`).join('');
+  rep.value=state.selectedEmployee;
+}
+
+function reportIntervalHtml(x){
+  if(!x.intervalType) return '';
+  const mins = Number(x.intervalMinutes||0);
+  const until = fmtTimeFromMinutes(entryEndWithIntervalMinutes(x));
+  return `<div class="interval-print">${x.intervalType} • ${mins} min • disponível ${until}</div>`;
+}
+
+function reportObsHtml(x){
+  const interval = reportIntervalHtml(x);
+  const obs = x.obs ? `<div>${x.obs}</div>` : '';
+  return interval + obs;
+}
+
+function dailyHoursSummaryHtml(e, dates){
+  const items = dates.map(d=>{
+    const hrs = employeeHoursForDay(e.id,d);
+    const cls = hrs > 0 ? 'day-total-ok' : 'day-total-off';
+    return `<div class="day-total ${cls}"><strong>${dayName(parseDate(d).getDay())} ${brDate(d)}</strong><span>${fmtHours(hrs)}</span></div>`;
+  }).join('');
+  return `<div class="box"><strong>Total de horas por dia — ${e.name}</strong><div class="day-total-grid">${items}</div></div>`;
+}
+
+function allEmployeesDailySummaryHtml(employees, dates){
+  const rows=[];
+  employees.forEach(e=>{
+    dates.forEach(d=>{
+      const hrs=employeeHoursForDay(e.id,d);
+      if(hrs>0){ rows.push(`<tr><td>${shortName(e.name)}</td><td>${dayName(parseDate(d).getDay())}</td><td>${brDate(d)}</td><td>${e.store}</td><td><strong>${fmtHours(hrs)}</strong></td></tr>`); }
+    });
+  });
+  if(!rows.length) return '';
+  return `<div class="box"><h3>Resumo diário de todos os funcionários</h3><table><thead><tr><th>Funcionário</th><th>Dia</th><th>Data</th><th>Loja</th><th>Total do dia</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+
+function reportRowsForEmployee(e,dates,showValue){
+  let html='';
+  dates.forEach(d=>{
+    const entries=dayEntries(e.id,d);
+    const totalDia=employeeHoursForDay(e.id,d);
+    if(entries.length===0){
+      html += showValue ? `<tr class="folga"><td>${brDate(d)}</td><td>Folga</td><td>${e.store}</td><td>--</td><td>--</td><td>${fmtHours(0)}</td><td>${fmtHours(0)}</td><td></td><td>${fmtMoney(0)}</td></tr>` : `<tr class="folga"><td>${dayName(parseDate(d).getDay())}</td><td>${brDate(d)}</td><td>Folga</td><td>${e.store}</td><td>--</td><td>--</td><td>${fmtHours(0)}</td><td>${fmtHours(0)}</td><td></td></tr>`;
+    } else {
+      entries.forEach((x,idx)=>{
+        const hrs=diffHours(x.start,x.end);
+        const intervalCell=reportIntervalHtml(x);
+        const totalCell = idx===0 ? `<strong>${fmtHours(totalDia)}</strong>` : '';
+        html += showValue ? `<tr><td>${brDate(d)}</td><td>${x.shift}</td><td>${x.store}</td><td>${x.start}</td><td>${x.end}</td><td>${fmtHours(hrs)}</td><td>${totalCell}</td><td>${intervalCell}</td><td>${fmtMoney(hrs*e.hourly)}</td></tr>` : `<tr><td>${dayName(parseDate(d).getDay())}</td><td>${brDate(d)}</td><td>${x.shift}</td><td>${x.store}</td><td>${x.start}</td><td>${x.end}</td><td>${fmtHours(hrs)}</td><td>${totalCell}</td><td>${reportObsHtml(x)}</td></tr>`;
+      });
+    }
+  });
+  return html;
+}
+
+function printableStyles(){return `<style>@page{size:landscape;margin:10mm}body{font-family:Segoe UI,Arial,sans-serif;color:#173e7b;padding:20px}.print-toolbar{position:sticky;top:0;background:#eef4ff;border:1px solid #b7c9ea;border-radius:12px;padding:10px;margin:0 0 16px;display:flex;gap:10px;align-items:center}.print-toolbar button{background:#2f6fff;color:white;border:none;border-radius:10px;padding:10px 16px;font-weight:900;cursor:pointer}.print-toolbar span{font-weight:800;color:#173e7b}@media print{.print-toolbar{display:none}body{padding:0}}h1,h2,h3{margin:0 0 12px}table{width:100%;border-collapse:collapse;margin-top:12px;page-break-inside:auto}tr{page-break-inside:avoid;page-break-after:auto}th,td{border:1px solid #b7c9ea;padding:7px 9px;font-size:13px}th{background:#dce8fb}.total-row{background:#dbeafe;font-weight:800;color:#082f6f}.grand-total{background:#173e7b;color:white;font-weight:900}.folga{background:#f7d84d}.interval-print{background:#d9fbe4;color:#0f5a2a;border:1px solid #8fd6a5;border-radius:7px;padding:4px 6px;font-size:11px;font-weight:800;display:inline-block}.box{border:1px solid #bfd1f1;border-radius:10px;padding:10px;margin:10px 0 16px}.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.summary-card{border:1px solid #b7c9ea;background:#eef4ff;border-radius:10px;padding:10px;font-weight:800}.day-total-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}.day-total{border:1px solid #b7c9ea;border-radius:9px;padding:8px;background:#f8fbff}.day-total strong{display:block;font-size:11px}.day-total span{font-size:16px;font-weight:900}.day-total-ok{background:#e8fff0}.day-total-off{background:#fff4b8}</style>`;}
+function openPrintableWindow(title, html, extraStyle=''){
+  const w=window.open('','_blank');
+  if(!w){alert('Não foi possível abrir a visualização. Verifique bloqueador de pop-up.'); return;}
+  const toolbar=`<div class="print-toolbar"><button onclick="if(window.blueSkyApi&&window.blueSkyApi.saveCurrentPdf){window.blueSkyApi.saveCurrentPdf(document.title)}else{window.print()}">Salvar PDF automático</button><button onclick="window.print()">Imprimir manual</button><span>Relatório em paisagem • fundo branco econômico</span></div>`;
+  w.document.write(`<!DOCTYPE html><html><head><title>${title}</title>${printableStyles()}${extraStyle}</head><body>${toolbar}${html}
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+</body></html>`);
+  w.document.close();
+}
+
+
+function finalEmployeeDayCardHtml(e,d){
+  const entries=dayEntries(e.id,d);
+  const hrs=employeeHoursForDay(e.id,d);
+  if(entries.length===0){
+    return `<div class="final-folga"><strong>Folga</strong><div>--</div><div class="final-mini">${e.store} • ${fmtHours(0)}</div></div>`;
+  }
+  const parts=entries.map(x=>{
+    const interval = x.intervalType ? `<div class="final-interval">● ${x.intervalType} • ${x.intervalMinutes||0} min • até ${fmtTimeFromMinutes(entryEndWithIntervalMinutes(x))}</div>` : '';
+    const obs = x.obs ? `<div class="final-obs">${x.obs}</div>` : '';
+    return `<div class="final-shift"><strong>${x.shift}<span>${x.store}</span></strong><div>${x.start} - ${x.end}</div><div class="final-mini">${x.store} • ${fmtHours(diffHours(x.start,x.end))}</div>${interval}${obs}</div>`;
+  }).join('');
+  return `${parts}<div class="final-total"><strong>Total do dia: ${fmtHours(hrs)}</strong></div>`;
+}
+
+function finalEmployeeScheduleSectionHtml(e, dates){
+  const total=dates.reduce((sum,d)=>sum+employeeHoursForDay(e.id,d),0);
+  const workedDays=dates.filter(d=>employeeHoursForDay(e.id,d)>0).length;
+  const avg=workedDays ? total/workedDays : 0;
+  let html = `<div class="final-header"><h2>${e.name}</h2><div><strong>Cargo:</strong> ${e.role} &nbsp; | &nbsp; <strong>Loja base:</strong> ${e.store} &nbsp; | &nbsp; <strong>Período:</strong> ${brDate(dates[0])} até ${brDate(dates[dates.length-1])}</div><div><strong>Dias trabalhados:</strong> ${workedDays} &nbsp; | &nbsp; <strong>Total da semana:</strong> ${fmtHours(total)} &nbsp; | &nbsp; <strong>Média por dia:</strong> ${fmtHours(avg)}</div></div>`;
+  html += `<table class="final-scale-table"><thead><tr><th class="final-emp-col">Funcionário</th>${dates.map(d=>`<th>${dayNameFromDate(d)} ${brDate(d).slice(0,5)}</th>`).join('')}</tr></thead><tbody><tr><td class="final-emp"><strong>${shortName(e.name)}</strong><span>${e.role} • ${e.store}</span></td>${dates.map(d=>`<td class="${dayEntries(e.id,d).length===0?'final-cell-off':'final-cell-on'}">${finalEmployeeDayCardHtml(e,d)}</td>`).join('')}</tr></tbody></table>`;
+  return html;
+}
+
+function finalEmployeeScheduleStyles(){return `<style>
+  @page{size:A4 landscape;margin:7mm}
+  body{background:#ffffff!important;color:#0b2f66!important;font-family:Segoe UI,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .final-title{margin:0 0 8px;font-size:21px;color:#0b2f66!important;text-align:center}
+  .final-header{border:1px solid #8aa7d6;background:#ffffff!important;border-radius:8px;padding:8px;margin:6px 0 8px;color:#0b2f66!important;break-inside:avoid;page-break-inside:avoid}
+  .final-header h2{margin:0 0 5px;font-size:20px;color:#0b2f66!important}
+  .final-summary{border:1px solid #8aa7d6;background:#ffffff!important;border-radius:8px;padding:8px;margin:6px 0 8px;font-weight:800;color:#0b2f66!important}
+  .final-scale-table{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed;border:1px solid #7f98bf;background:#ffffff!important;page-break-inside:avoid}
+  .final-scale-table th{background:#ffffff!important;color:#0b2f66!important;padding:6px 6px;text-align:left;border:1px solid #7f98bf;font-size:11px;font-weight:900}
+  .final-scale-table th:first-child{width:105px}
+  .final-scale-table td{vertical-align:top;background:#ffffff!important;border:1px solid #a6b7d3;padding:6px;min-height:185px;color:#0b2f66!important;font-size:10px;overflow:hidden}
+  .final-scale-table td.final-cell-off{background:#ffffff!important}
+  .final-emp{background:#ffffff!important;font-size:11px;color:#0b2f66!important}
+  .final-emp strong{display:block;font-size:12px;color:#0b2f66!important;margin-bottom:3px}
+  .final-emp span{display:block;font-size:9px;color:#0b2f66!important}
+  .final-shift{border-bottom:1px dashed #c5d1e4;padding:3px 0 5px;margin-bottom:3px;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+  .final-shift:last-child{border-bottom:none}
+  .final-shift strong{display:block;font-size:11px;color:#0b2f66!important;margin-bottom:2px;line-height:1.15}
+  .final-shift strong span{display:inline-block;margin-left:4px;border:1px solid #9db5da;background:#ffffff!important;border-radius:7px;padding:1px 5px;font-size:8.5px;color:#0b2f66!important}
+  .final-mini{font-size:9px;color:#0b2f66!important;margin-top:2px;line-height:1.2}
+  .final-interval{display:block;margin-top:4px;border:1px solid #9ccca9;background:#ffffff!important;border-radius:7px;color:#075a28!important;font-weight:900;font-size:8.5px;padding:3px 5px;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.15;max-width:100%;box-sizing:border-box}
+  .final-obs{font-size:9px;margin-top:3px;color:#0b2f66!important;font-weight:700;line-height:1.15;overflow-wrap:break-word}
+  .final-total{font-size:11px;color:#0b2f66!important;margin-top:5px;font-weight:900}
+  .final-folga strong{font-size:11px;color:#0b2f66!important}
+  @media print{
+    .print-toolbar{display:none!important}
+    body{padding:0!important;background:#ffffff!important;color:#000!important}
+    .final-header,.final-summary,.final-scale-table,.final-scale-table th,.final-scale-table td,.final-cell-on,.final-cell-off,.final-emp,.final-shift,.final-mini,.final-total{background:#ffffff!important;color:#000!important}
+    .final-scale-table{break-inside:avoid;page-break-inside:avoid}
+    .final-header{break-inside:avoid;page-break-inside:avoid}
+    .final-interval{background:#ffffff!important;color:#000!important;border:1px solid #777!important;white-space:normal!important;overflow-wrap:break-word!important}
+    .final-shift strong span{background:#ffffff!important;color:#000!important;border:1px solid #777!important}
+  }
+</style>`;}
+
+function openFinalEmployeeScheduleReport(start, end, empId, dates){
+  const employees=reportEmployeesForPeriod(empId,start,end).filter(Boolean);
+  let html=`<h1 class="final-title">BLUE SKY SOLUTIONS — ESCALA FIM FUNCIONÁRIO</h1><div class="final-summary">Período: ${brDate(start)} até ${brDate(end)} • Relatório em formato de quadrados lado a lado para entregar ao funcionário.</div>`;
+  employees.forEach((e,idx)=>{
+    if(idx>0) html += `<div style="page-break-before:always"></div>`;
+    html += finalEmployeeScheduleSectionHtml(e, dates);
+  });
+  openPrintableWindow('Escala fim funcionário', html, finalEmployeeScheduleStyles());
+}
+
+function openReport(type){
+  const start=document.getElementById('repStart').value||state.startDate;
+  const end=document.getElementById('repEnd').value||addDays(state.startDate,periodLength()-1);
+  const empId=document.getElementById('repEmployee').value || 'all';
+  const dates=[]; for(let d=start; parseDate(d)<=parseDate(end); d=addDays(d,1)) dates.push(d);
+  if(!hasReportDataForPeriod(start,end,empId)){showNoReportAlert(); return;}
+  let html='';
+  if(type==='employee_final'){
+    openFinalEmployeeScheduleReport(start,end,empId,dates);
+    return;
+  }
+  if(type==='employee'){
+    const employees=reportEmployeesForPeriod(empId,start,end).filter(Boolean);
+    let grandDays=0, grandHours=0;
+    html += `<h1>BLUE SKY SOLUTIONS — Relatório do funcionário</h1><h2>Período: ${brDate(start)} até ${brDate(end)}</h2>`;
+    if(empId==='all') html += allEmployeesDailySummaryHtml(employees, dates);
+    employees.forEach(e=>{
+      const total=dates.reduce((sum,d)=>sum+employeeHoursForDay(e.id,d),0);
+      const workedDays=dates.filter(d=>employeeHoursForDay(e.id,d)>0).length;
+      const avg=workedDays ? total/workedDays : 0;
+      grandDays += workedDays; grandHours += total;
+      html += `<h2>${e.name}</h2><div class='box'>Cargo: ${e.role} • Departamento: ${e.dept} • Loja: ${e.store} • Dias trabalhados: ${workedDays} • Média/dia: ${fmtHours(avg)} • Total de horas: ${fmtHours(total)}</div>${dailyHoursSummaryHtml(e,dates)}<table><thead><tr><th>Dia</th><th>Data</th><th>Turno</th><th>Loja</th><th>Início</th><th>Fim</th><th>Horas</th><th>Total do dia</th><th>Intervalo / Obs.</th></tr></thead><tbody>`;
+      html += reportRowsForEmployee(e,dates,false);
+      html += `</tbody><tfoot><tr class="total-row"><td colspan="6">SOMATÓRIA DE ${e.name}</td><td>${fmtHours(total)}</td><td>${fmtHours(total)}</td><td>Dias trabalhados: ${workedDays} • Média/dia: ${fmtHours(avg)}</td></tr></tfoot></table><br>`;
+    });
+    if(empId==='all'){
+      const grandAvg=grandDays ? grandHours/grandDays : 0;
+      html += `<div class='box grand-total'><h3>SOMATÓRIA GERAL DOS FUNCIONÁRIOS</h3><div class="summary-grid"><div>Funcionários<br>${employees.length}</div><div>Dias trabalhados<br>${grandDays}</div><div>Total de horas<br>${fmtHours(grandHours)}</div><div>Média por dia<br>${fmtHours(grandAvg)}</div></div></div>`;
+    }
+  } else {
+    const employees=reportEmployeesForPeriod(empId,start,end).filter(Boolean);
+    let grandDays=0, grandHours=0, grandValue=0;
+    html += `<h1>BLUE SKY SOLUTIONS — Schedule report</h1><h2>Período: ${brDate(start)} até ${brDate(end)}</h2>`;
+    employees.forEach(e=>{
+      const days=dates.filter(d=>employeeHoursForDay(e.id,d)>0).length;
+      const hrs=dates.reduce((sum,d)=>sum+employeeHoursForDay(e.id,d),0);
+      const val=hrs*e.hourly;
+      const avg=days ? hrs/days : 0;
+      grandDays += days; grandHours += hrs; grandValue += val;
+      html += `<h3>${e.name} — ${e.role}</h3><p>Cargo: ${e.role} | Departamento: ${e.dept} | Status: ${e.status} | Valor/hora: ${fmtMoney(e.hourly)}<br>Dias trabalhados: ${days} | Média/dia: ${fmtHours(avg)} | Total de horas: ${fmtHours(hrs)} | Total recebido: ${fmtMoney(val)}</p>`;
+      html += `<table><thead><tr><th>Data</th><th>Turno</th><th>Loja</th><th>Início</th><th>Fim</th><th>Horas</th><th>Total do dia</th><th>Intervalo</th><th>Valor</th></tr></thead><tbody>`;
+      html += reportRowsForEmployee(e,dates,true);
+      html+=`</tbody><tfoot><tr class="total-row"><td colspan="5">TOTAL DE ${e.name}</td><td>${fmtHours(hrs)}</td><td>${fmtHours(hrs)}</td><td></td><td>${fmtMoney(val)}</td></tr></tfoot></table><br>`;
+    });
+    const grandAvg=grandDays ? grandHours/grandDays : 0;
+    html += `<div class='box grand-total'><h3>SOMATÓRIA GERAL DO RELATÓRIO</h3><div class="summary-grid"><div>Dias trabalhados<br>${grandDays}</div><div>Total de horas<br>${fmtHours(grandHours)}</div><div>Média por dia trabalhado<br>${fmtHours(grandAvg)}</div><div>Total recebido<br>${fmtMoney(grandValue)}</div></div></div>`;
+  }
+  openPrintableWindow('Relatório', html);
+}
+
+function renderEmployeeListSection(){
+  // optional future
+}
+
+function reportRowsData(start,end,empId){
+  const dates=datesBetween(start,end);
+  const employees=reportEmployeesForPeriod(empId,start,end).filter(Boolean);
+  const rows=[['Data','Funcionário','Cargo','Departamento','Loja funcionário','Turno','Loja escala','Início','Fim','Horas','Intervalo','Minutos intervalo','Disponível após intervalo','Valor','Observação']];
+  employees.forEach(e=>{
+    dates.forEach(d=>{
+      const entries=dayEntries(e.id,d);
+      if(entries.length===0){
+        rows.push([brDate(d), e.name, e.role, e.dept, e.store, 'Folga', e.store, '--', '--', '0,0', '', '', '', 'R$ 0,00', '']);
+      }else{
+        entries.forEach(x=>{
+          const hrs=diffHours(x.start,x.end);
+          rows.push([brDate(d), e.name, e.role, e.dept, e.store, x.shift, x.store, x.start, x.end, fmtHours(hrs), x.intervalType||'', x.intervalType ? String(x.intervalMinutes||0) : '', x.intervalType ? fmtTimeFromMinutes(entryEndWithIntervalMinutes(x)) : '', fmtMoney(hrs*e.hourly), x.obs||'']);
+        });
+      }
+    });
+  });
+  return rows;
+}
+function downloadText(filename, text, mime='text/plain'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text], {type:mime}));
+  a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportCsv(){
+  const start=document.getElementById('repStart')?.value||state.startDate;
+  const end=document.getElementById('repEnd')?.value||addDays(state.startDate,periodLength()-1);
+  const empId=document.getElementById('repEmployee')?.value||'all';
+  const rows=reportRowsData(start,end,empId);
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+  downloadText('BLUE_SKY_SCHEDULE_'+brDate(start).replaceAll('/','-')+'_ate_'+brDate(end).replaceAll('/','-')+'.csv', '\ufeff'+csv, 'text/csv;charset=utf-8');
+}
+async function exportJson(){
+  const payload={exportedAt:new Date().toISOString(), version:APP_VERSION, state};
+  if(window.blueSkyApi && window.blueSkyApi.exportJson){
+    const res=await window.blueSkyApi.exportJson(payload);
+    alert('Exportação salva em: '+(res.file||'pasta de dados'));
+  } else {
+    downloadText('BLUE_SKY_SCHEDULE_BACKUP.json', JSON.stringify(payload,null,2), 'application/json');
+  }
+}
+async function exportMobile(){
+  try{
+    const payload={exportedAt:new Date().toISOString(), version:'BLUE_SKY_MOBILE', state};
+    if(window.blueSkyApi && window.blueSkyApi.exportMobile){
+      const res=await window.blueSkyApi.exportMobile(payload);
+      alert('✅ Exportação para celular criada com sucesso!\n\nPasta: escalas\nArquivo: esc.mobile\nLocal: '+(res.folder||'exports/escalas')+'\n\nA pasta foi aberta automaticamente.\n\nIMPORTANTE: envie a pasta "escalas" inteira para o Cloudflare/GitHub, não somente o arquivo.');
+    } else {
+      downloadText('esc.mobile', JSON.stringify(payload,null,2), 'application/json;charset=utf-8');
+      alert('✅ Arquivo esc.mobile baixado.\n\nCrie/envie uma pasta chamada "escalas" e coloque este arquivo dentro dela:\n\nescalas/esc.mobile');
+    }
+  }catch(err){
+    alert('Erro ao exportar para celular: '+err.message);
+  }
+}
+function copyPreviousWeek(){
+  if(!confirm('Copiar o período anterior para o período atual? Isso substituirá os horários já lançados na escala aberta.')) return;
+  ensureSchedules();
+  const cur=weekDates(state.startDate);
+  const prev=weekDates(addDays(state.startDate,-periodLength()));
+  state.employees.forEach(e=>{
+    if(!state.schedules[e.id]) state.schedules[e.id]={};
+    cur.forEach((d,i)=>{
+      const src=state.schedules[e.id]?.[prev[i]];
+      state.schedules[e.id][d]=src ? JSON.parse(JSON.stringify(src)) : {shift:'Folga',start:'',end:'',obs:'',store:e.store||'Loja 1',entries:[]};
+    });
+  });
+  saveLocal(); renderAll(false);
+  const st=document.getElementById('adminStatus'); if(st) st.textContent='Período anterior copiado com sucesso.';
+}
+function optimizeSystem(){
+  cachedWeekKey=''; cachedWeekMetrics=null;
+  document.querySelectorAll('svg').forEach(svg=>svg.innerHTML='');
+  renderAll(false);
+  const st=document.getElementById('adminStatus'); if(st) st.textContent='Cache limpo e sistema otimizado.';
+}
+
+function bindEvents(){
+  document.querySelectorAll('.menu button').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth'});});
+  document.getElementById('employeeFilter').onchange=e=>{state.selectedEmployee=e.target.value; if(state.selectedEmployee!=='all') state.editEmployeeId=state.selectedEmployee; renderAll(false);};
+  document.getElementById('dayFilter').onchange=e=>{const old=state.selectedDay; const next=e.target.value; if(next!==old && !validateDayBeforeNavigation(old, storeScopeForCurrentDay())){e.target.value=old; return;} state.selectedDay=next; loadEditFromState(); renderAll(false);};
+  document.getElementById('editShiftType').onchange=()=>{applyShiftPreset();};
+  document.getElementById('editShiftType2').onchange=()=>{applyShiftPreset2();};
+  ['editStart','editEnd','editStart2','editEnd2','storeOpenTime','storeCloseTime'].forEach(id=>{
+    buildTimePicker(id);
+    setTimePickerValue(id, document.getElementById(id)?.value || '00:00');
+  });
+  document.getElementById('editStore').onchange=updateEditNumbers;
+  document.getElementById('editStore2').onchange=updateEditNumbers;
+  const copyDaySource=document.getElementById('copyDaySource');
+  if(copyDaySource) copyDaySource.onchange=e=>copySelectedDayToCurrent(e.target.value);
+  const btnCopyEmployeeWeek=document.getElementById('btnCopyEmployeeWeek');
+  if(btnCopyEmployeeWeek) btnCopyEmployeeWeek.onclick=copyEmployeeWeekSchedule;
+  const shSel=document.getElementById('storeHoursSelect');
+  if(shSel) shSel.onchange=()=>renderStoreHoursPanel();
+  const btnStoreHours=document.getElementById('btnSaveStoreHours');
+  if(btnStoreHours) btnStoreHours.onclick=saveStoreHours;
+  ['storeOpenTime','storeCloseTime'].forEach(id=>{const el=document.getElementById(id); if(el) el.onblur=()=>{el.value=normalizeTimeValue(el.value)||el.value;};});
+  document.getElementById('btnApplyDay').onclick=applyDay;
+  const btnDeleteSchedule=document.getElementById('btnDeleteSchedule');
+  if(btnDeleteSchedule) btnDeleteSchedule.onclick=deleteSelectedSchedule;
+  document.getElementById('btnNextDay').onclick=()=>{const ok=applyDay(); if(ok===false) return; const current=state.selectedDay; if(!validateDayBeforeNavigation(current, storeScopeForCurrentDay())) return; const dates=weekDates(state.startDate); const idx=dates.indexOf(state.selectedDay); if(idx<dates.length-1){state.selectedDay=dates[idx+1]; loadEditFromState(); renderAll(false); resetEditFormForNextStore(); document.getElementById('sec-edicao').scrollIntoView({behavior:'smooth'});} };
+  document.getElementById('btnSaveWeekTop').onclick=saveWeek;
+  document.getElementById('btnSaveWeekBottom').onclick=saveWeek;
+  document.getElementById('btnPrevWeek').onclick=()=>{if(!validateDayBeforeNavigation(state.selectedDay, storeScopeForCurrentDay())) return; state.startDate=addDays(state.startDate,-periodLength()); state.selectedDay=state.startDate; ensureSchedules(); renderAll();};
+  document.getElementById('btnNextWeek').onclick=()=>{if(!validateDayBeforeNavigation(state.selectedDay, storeScopeForCurrentDay())) return; state.startDate=addDays(state.startDate,periodLength()); state.selectedDay=state.startDate; ensureSchedules(); renderAll();};
+  document.getElementById('cfgEmployee').onchange=e=>{state.configEmployee=e.target.value; renderEmployeeConfig();};
+  document.getElementById('btnSaveEmployee').onclick=saveEmployee;
+  document.getElementById('btnNewEmployee').onclick=newEmployee;
+  document.getElementById('btnDeleteEmployee').onclick=deleteEmployee;
+  document.getElementById('btnOpenWeek').onclick=openWeek;
+  document.getElementById('periodDays').onchange=e=>{state.periodDays=Number(e.target.value)||7; state.repeatSourceStart=''; renderCalendar();};
+  const repeatSource=document.getElementById('repeatSource');
+  if(repeatSource) repeatSource.onchange=e=>{state.repeatSourceStart=e.target.value; renderCalendar(); saveLocal();};
+  document.getElementById('btnRepeatSchedule').onclick=repeatScheduleFromPast;
+  document.getElementById('btnOpenReport').onclick=()=>{
+    const type=document.getElementById('repType').value;
+    if(type==='employee') openReport('employee');
+    else if(type==='employee_final') openReport('employee_final');
+    else if(type==='charts') openChartsReport();
+    else openReport('all');
+  };
+  const btnExportCsv=document.getElementById('btnExportCsv'); if(btnExportCsv) btnExportCsv.onclick=exportCsv;
+  const btnExportCsvAdmin=document.getElementById('btnExportCsvAdmin'); if(btnExportCsvAdmin) btnExportCsvAdmin.onclick=exportCsv;
+  const btnExportJson=document.getElementById('btnExportJson'); if(btnExportJson) btnExportJson.onclick=exportJson;
+  const btnExportMobile=document.getElementById('btnExportMobile'); if(btnExportMobile) btnExportMobile.onclick=exportMobile;
+  const btnExportMobileAdmin=document.getElementById('btnExportMobileAdmin'); if(btnExportMobileAdmin) btnExportMobileAdmin.onclick=exportMobile;
+  const btnManualBackup=document.getElementById('btnManualBackup'); if(btnManualBackup) btnManualBackup.onclick=async()=>{await createBackup('manual'); alert('Backup concluído.');};
+  const btnOpenDataFolder=document.getElementById('btnOpenDataFolder'); if(btnOpenDataFolder) btnOpenDataFolder.onclick=()=>window.blueSkyApi?.openDataFolder?.();
+  const btnCopyPreviousWeek=document.getElementById('btnCopyPreviousWeek'); if(btnCopyPreviousWeek) btnCopyPreviousWeek.onclick=copyPreviousWeek;
+  const btnOptimizeSystem=document.getElementById('btnOptimizeSystem'); if(btnOptimizeSystem) btnOptimizeSystem.onclick=optimizeSystem;
+  document.getElementById('btnChartsReport').onclick=openChartsReport;
+  const chartToggle=document.getElementById('toggleChartSummary');
+  if(chartToggle) chartToggle.onchange=applyChartSummaryVisibility;
+}
+
+function renderAllDebounced(save=true){
+  clearTimeout(renderTimer);
+  renderTimer=setTimeout(()=>renderAll(save), 80);
+}
+
+function renderAll(save=true){
+  ensureSchedules();
+  renderStoreTabs();
+  renderTopCards();
+  smartAlerts();
+  renderEmployeeFilter();
+  renderDayFilter();
+  renderStoreHoursPanel();
+  renderScheduleTable();
+  renderEditPanel();
+  renderEmployeeConfig();
+  renderCalendar();
+  renderFinance();
+  renderCharts();
+  renderReports();
+  document.getElementById('selectedStoreBox').textContent=state.selectedStore;
+  if(save) saveLocal();
+}
+
+
+async function initLicenseGate(){
+  if(!window.blueSkyApi || !window.blueSkyApi.getLicenseInfo) return true;
+  const info = await window.blueSkyApi.getLicenseInfo();
+  applyLicenseInfoToUi(info);
+  if(info.ok) return true;
+  showLicenseOverlay(info);
+  return false;
+}
+function applyLicenseInfoToUi(info){
+  const badge=document.getElementById('companyBadge');
+  if(badge){
+    const mode = info.permanent ? 'PRO ATIVO' : 'TESTE • ' + info.daysRemaining + ' dia(s)';
+    badge.textContent = 'Empresa: ' + (info.companyName || 'Cliente Teste') + ' • ' + mode;
+  }
+}
+function showLicenseOverlay(info){
+  const overlay=document.getElementById('licenseOverlay');
+  if(!overlay) return;
+  overlay.style.display='flex';
+  document.getElementById('licenseMessage').textContent = info.reason || 'Sua versão de teste expirou. Entre em contato para ativar.';
+  document.getElementById('licenseCompany').textContent = info.companyName || 'Cliente Teste';
+  document.getElementById('licenseMode').textContent = info.permanent ? 'PRO' : 'Teste bloqueado';
+  document.getElementById('licenseDays').textContent = info.permanent ? 'Ilimitado' : String(info.daysRemaining || 0);
+  document.getElementById('licenseUnlockNumber').textContent = 'Nº ' + (info.nextUnlockNumber || 1);
+  document.getElementById('licenseDeviceCode').textContent = info.deviceId || '----';
+  document.getElementById('licenseCompanyInput').value = info.companyName || '';
+  document.getElementById('btnActivateLicense').onclick = async()=>{
+    const key=document.getElementById('licenseKeyInput').value;
+    const companyName=document.getElementById('licenseCompanyInput').value;
+    const res=await window.blueSkyApi.activateLicense({key, companyName});
+    if(!res.ok){ alert(res.message || 'Senha inválida.'); return; }
+    alert(res.message || 'Sistema liberado.');
+    location.reload();
+  };
+  document.getElementById('btnBackupLocked').onclick = async()=>{
+    const payload={reason:'backup_teste_bloqueado', exportedAt:new Date().toISOString(), version:APP_VERSION, state};
+    const res=await window.blueSkyApi.exportJson(payload);
+    alert('Backup exportado: '+(res.file || 'pasta de dados'));
+  };
+  document.getElementById('btnOpenDataFolderLocked').onclick = ()=>window.blueSkyApi.openDataFolder();
+}
+
+function seedIfEmpty(){
+  ensureSchedules();
+  weekDates(state.startDate).forEach((d,i)=>{
+    if(i===6){ setDayData('e1',d,{shift:'Folga',start:'',end:'',obs:''}); setDayData('e2',d,{shift:'Folga',start:'',end:'',obs:''}); setDayData('e3',d,{shift:'Folga',start:'',end:'',obs:''}); setDayData('e4',d,{shift:'Folga',start:'',end:'',obs:''}); setDayData('e5',d,{shift:'Folga',start:'',end:'',obs:''}); }
+    if(i===5){ setDayData('e3',d,{shift:'Folga',start:'',end:'',obs:''}); }
+  });
+}
+
+loadLocal(); seedIfEmpty(); initLicenseGate().then((licenseOk)=>{ if(!licenseOk) return; bindEvents(); renderAll(false); });
+</script>
+</body>
+</html>
